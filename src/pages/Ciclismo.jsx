@@ -466,7 +466,15 @@ export default function Ciclismo() {
             style={{ background: '#000', aspectRatio: '16/9', width: '100%' }}>
             <video autoPlay muted loop playsInline
               style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
-              src={mediaUrl('henrique.mp4')} />
+              src="/ciclismo/henrique-duas-vistas.mp4" />
+          </div>
+          <div className="mt-6 rounded-2xl px-5 py-4" style={{ background: 'rgba(75,123,245,0.08)', border: '1px solid rgba(75,123,245,0.25)' }}>
+            <span className="font-mono text-xs uppercase tracking-widest" style={{ color: '#7BA7E8' }}>Quem está no vídeo</span>
+            <p className="text-white text-base font-semibold mt-2">Henrique Siqueira</p>
+            <p className="text-white/55 text-sm mt-1 leading-relaxed max-w-3xl">
+              Campeão geral do 23º Troféu Brasil de Triathlon (2013), na categoria Elite Masculina, com 867,5 pontos.
+              Venceu a sexta e última etapa, em Santos, com o tempo de 1h49min00s.
+            </p>
           </div>
           <div className="flex flex-wrap gap-6 mt-6">
             {['Funciona com qualquer câmera', 'Análise em estrada, pista ou rolo', 'Keypoints detectados automaticamente', 'Relatório gerado a partir do vídeo'].map(f => (
