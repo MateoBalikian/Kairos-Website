@@ -3,7 +3,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { CheckCircle } from 'lucide-react'
 import { supabase } from '../lib/supabase'
-import { buildLeadMessage } from '../lib/leadLabels'
+import { buildLeadMessage, planoLabels, planosDoFormulario } from '../lib/leadLabels'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -14,14 +14,7 @@ export default function Waitlist() {
   const [form, setForm] = useState({ nome: '', whatsapp: '', email: '', servico: '', esporte: '', mensagem: '' })
   const [errors, setErrors] = useState({})
 
-  const servicoLabels = {
-    express: 'Avaliação Express — R$250',
-    performance: 'Avaliação Performance — R$450',
-    reavaliacao: 'Reavaliação / Follow-up — R$290',
-    mapa: 'Mapa Fisiometabólico — R$1.850',
-    evolution: 'Veltron Evolution — R$3.900',
-    'nao-sei': 'Ainda não sei',
-  }
+  const servicoLabels = planoLabels
   const esporteLabels = {
     corrida: 'Corrida',
     ciclismo: 'Ciclismo',
@@ -153,12 +146,9 @@ export default function Waitlist() {
                 <select value={form.servico} onChange={(e) => updateField('servico', e.target.value)}
                   style={{ border: errors.servico ? '1px solid rgba(255,107,107,0.6)' : '1px solid rgba(255,255,255,0.1)', borderRadius: 12, padding: '12px 16px', fontSize: '0.95rem', outline: 'none', fontFamily: 'DM Sans, sans-serif', color: 'white', background: '#1a1a1a', colorScheme: 'dark' }}>
                   <option value="" style={{ background: '#1a1a1a', color: 'white' }}>Selecione</option>
-                  <option value="express" style={{ background: '#1a1a1a', color: 'white' }}>Avaliação Express — R$250</option>
-                  <option value="performance" style={{ background: '#1a1a1a', color: 'white' }}>Avaliação Performance — R$450</option>
-                  <option value="reavaliacao" style={{ background: '#1a1a1a', color: 'white' }}>Reavaliação / Follow-up — R$290</option>
-                  <option value="mapa" style={{ background: '#1a1a1a', color: 'white' }}>Mapa Fisiometabólico — R$1.850</option>
-                  <option value="evolution" style={{ background: '#1a1a1a', color: 'white' }}>Veltron Evolution — R$3.900</option>
-                  <option value="nao-sei" style={{ background: '#1a1a1a', color: 'white' }}>Ainda não sei</option>
+                  {planosDoFormulario.map((k) => (
+                    <option key={k} value={k} style={{ background: '#1a1a1a', color: 'white' }}>{planoLabels[k]}</option>
+                  ))}
                 </select>
                 {errors.servico && (
                   <span style={{ fontSize: '0.75rem', color: '#ff6b6b' }}>{errors.servico}</span>

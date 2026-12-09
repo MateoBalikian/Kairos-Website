@@ -7,8 +7,9 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import LaudoExemplo from '../components/LaudoExemplo'
 import EntendaCiencia from '../components/EntendaCiencia'
+import Precos from '../components/Precos'
 import { mediaUrl, supabase } from '../lib/supabase'
-import { planoLabels, objetivoLabels, buildLeadMessage, introEsporte } from '../lib/leadLabels'
+import { planoLabels, planosDoFormulario, objetivoLabels, buildLeadMessage, introEsporte } from '../lib/leadLabels'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -493,213 +494,8 @@ export default function Ciclismo() {
       {/* ─── O QUE VOCÊ RECEBE — LAUDO ─── */}
       <LaudoExemplo esporte="ciclismo" />
 
-      {/* ─── AVALIAÇÕES ─── */}
-      <section className="py-16 lg:py-24 xl:py-32 px-5 md:px-6" style={{ background: '#0A0A0A' }}>
-        <div className="max-w-[1200px] mx-auto">
-          <div className="text-center mb-16">
-            <span className="font-sans text-xs text-white/30 uppercase tracking-widest">Avaliações</span>
-            <h2 className="font-sans mt-3 leading-tight" style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.8rem)', fontWeight: 800, color: 'white' }}>
-              Avaliações e{' '}
-              <span style={{ color: '#4B7BF5' }}>Ciclo de Evolução.</span>
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-            <div className="rounded-3xl p-6 lg:p-8 flex flex-col justify-between gap-6"
-              style={{ background: '#111111', border: '1px solid rgba(255,255,255,0.07)' }}>
-              <div>
-                <div className="flex items-start justify-between mb-6">
-                  <span className="font-sans text-xs uppercase tracking-widest px-3 py-1.5 rounded-full"
-                    style={{ background: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.6)', border: '1px solid rgba(255,255,255,0.1)' }}>Express</span>
-                  <p className="font-sans font-bold text-white" style={{ fontSize: '2rem', lineHeight: 1 }}>R$250</p>
-                </div>
-                <h3 className="font-sans font-bold text-white mb-3" style={{ fontSize: '1.2rem' }}>Avaliação Express</h3>
-                <p className="italic mb-3" style={{ color: '#7BA7E8', fontSize: '0.85rem' }}>o check-up rápido pra achar suas zonas de treino</p>
-                <p className="text-white/50 text-sm leading-relaxed mb-2">Vídeo da sua técnica + 1 medição de lactato + relatório com as suas zonas.</p>
-                <p className="text-white/30 text-xs mb-6">Foco: Triagem e zonas essenciais.</p>
-                <div className="flex flex-col gap-3">
-                  {['Vídeo analítica básica', '1 ponto de lactato', 'Relatório simplificado', 'Zonas essenciais de treino'].map((item, i) => (
-                    <div key={i} className="flex items-center gap-3">
-                      <div className="w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(255,255,255,0.1)' }}>
-                        <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round"><polyline points="20 6 9 17 4 12" /></svg>
-                      </div>
-                      <p className="text-white/60 text-sm">{item}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <p className="text-white/30 text-xs">Ideal para atletas iniciantes ou triagem rápida de retorno.</p>
-              <a href="#agendar" onClick={(e) => { e.preventDefault(); const t = document.getElementById('agendar'); if (t && window.lenis) { window.lenis.scrollTo(t, { duration: 1.4 }) } else if (t) { t.scrollIntoView({ behavior: 'smooth' }) } }}
-                className="inline-flex items-center justify-center gap-3 hover:opacity-90 transition-opacity w-full"
-                style={{ background: '#4B7BF5', borderRadius: 99, padding: '14px 28px', color: 'white', fontWeight: 700, fontSize: '0.85rem', letterSpacing: '1px', textDecoration: 'none', textAlign: 'center' }}>
-                QUERO MINHA AVALIAÇÃO
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
-              </a>
-            </div>
-            <div className="rounded-3xl p-6 lg:p-8 flex flex-col justify-between gap-6"
-              style={{ background: '#0A2463', border: '1px solid rgba(75,123,245,0.4)' }}>
-              <div>
-                <div className="flex items-start justify-between mb-6">
-                  <span className="font-sans text-xs uppercase tracking-widest px-3 py-1.5 rounded-full"
-                    style={{ background: 'rgba(255,255,255,0.15)', color: 'white', border: '1px solid rgba(255,255,255,0.2)' }}>Performance</span>
-                  <span className="font-sans text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full"
-                    style={{ background: 'rgba(255,255,255,0.15)', color: 'white' }}>Melhor custo-benefício</span>
-                </div>
-                <p className="font-sans font-bold text-white text-right mb-6" style={{ fontSize: '2rem', lineHeight: 1 }}>R$450</p>
-                <h3 className="font-sans font-bold text-white mb-3" style={{ fontSize: '1.2rem' }}>Avaliação Performance</h3>
-                <p className="italic mb-3" style={{ color: '#7BA7E8', fontSize: '0.85rem' }}>a avaliação completa: técnica no vídeo + curva de lactato no sangue</p>
-                <p className="text-white/70 text-sm leading-relaxed mb-2">Análise biomecânica completa por IA + curva de lactato com vários pontos + relatório com zonas e recomendações.</p>
-                <p className="text-white/40 text-xs mb-6">Foco: Otimização real de treinos.</p>
-                <div className="flex flex-col gap-3">
-                  {['Análise biomecânica completa por IA', 'Curva de lactato com múltiplos pontos', 'Relatório técnico com indicadores', 'Recomendações de prescrição'].map((item, i) => (
-                    <div key={i} className="flex items-center gap-3">
-                      <div className="w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(255,255,255,0.2)' }}>
-                        <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round"><polyline points="20 6 9 17 4 12" /></svg>
-                      </div>
-                      <p className="text-white/80 text-sm">{item}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <p className="text-white/40 text-xs">Ideal para ciclistas, corredores e nadadores em evolução.</p>
-              <a href="#agendar" onClick={(e) => { e.preventDefault(); const t = document.getElementById('agendar'); if (t && window.lenis) { window.lenis.scrollTo(t, { duration: 1.4 }) } else if (t) { t.scrollIntoView({ behavior: 'smooth' }) } }}
-                className="inline-flex items-center justify-center gap-3 hover:opacity-90 transition-opacity w-full"
-                style={{ background: 'white', borderRadius: 99, padding: '14px 28px', color: '#0A2463', fontWeight: 700, fontSize: '0.85rem', letterSpacing: '1px', textDecoration: 'none', textAlign: 'center' }}>
-                QUERO MINHA AVALIAÇÃO
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A2463" strokeWidth="2" strokeLinecap="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
-              </a>
-            </div>
-            <div className="rounded-3xl p-6 lg:p-8 flex flex-col justify-between gap-6"
-              style={{ background: '#111111', border: '1px solid rgba(255,255,255,0.07)' }}>
-              <div>
-                <div className="flex items-start justify-between mb-6">
-                  <span className="font-sans text-xs uppercase tracking-widest px-3 py-1.5 rounded-full"
-                    style={{ background: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.6)', border: '1px solid rgba(255,255,255,0.1)' }}>Follow-up</span>
-                  <p className="font-sans font-bold text-white" style={{ fontSize: '2rem', lineHeight: 1 }}>R$290</p>
-                </div>
-                <h3 className="font-sans font-bold text-white mb-3" style={{ fontSize: '1.2rem' }}>Reavaliação / Follow-up</h3>
-                <p className="italic mb-3" style={{ color: '#7BA7E8', fontSize: '0.85rem' }}>a mesma avaliação, semanas depois, pra medir o que evoluiu</p>
-                <p className="text-white/50 text-sm leading-relaxed mb-2">Refazemos a avaliação completa depois de um ciclo de treino e comparamos com a anterior.</p>
-                <p className="text-white/30 text-xs mb-6">Foco: Medição objetiva de evolução.</p>
-                <div className="flex flex-col gap-3">
-                  {['Repetição completa do protocolo', 'Comparativo com avaliação anterior', 'Evolução das métricas biomecânicas', 'Ajuste de zonas e prescrição'].map((item, i) => (
-                    <div key={i} className="flex items-center gap-3">
-                      <div className="w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(255,255,255,0.1)' }}>
-                        <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round"><polyline points="20 6 9 17 4 12" /></svg>
-                      </div>
-                      <p className="text-white/60 text-sm">{item}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <p className="text-white/30 text-xs">Para quem já realizou a Avaliação Performance (4 a 8 semanas pós-teste).</p>
-              <a href="#agendar" onClick={(e) => { e.preventDefault(); const t = document.getElementById('agendar'); if (t && window.lenis) { window.lenis.scrollTo(t, { duration: 1.4 }) } else if (t) { t.scrollIntoView({ behavior: 'smooth' }) } }}
-                className="inline-flex items-center justify-center gap-3 hover:opacity-90 transition-opacity w-full"
-                style={{ background: '#4B7BF5', borderRadius: 99, padding: '14px 28px', color: 'white', fontWeight: 700, fontSize: '0.85rem', letterSpacing: '1px', textDecoration: 'none', textAlign: 'center' }}>
-                QUERO MINHA REAVALIAÇÃO
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── EVOLUÇÃO CIENTÍFICA AVANÇADA ─── */}
-      <section className="py-16 lg:py-24 xl:py-32 px-5 md:px-6" style={{ background: '#0A0A0A' }}>
-        <div className="max-w-[1000px] mx-auto">
-          <div className="mb-12">
-            <span className="font-sans text-xs text-white/40 uppercase tracking-widest">Para quem quer ir além</span>
-            <h2 className="font-sans mt-3 leading-tight" style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.8rem)', fontWeight: 800, color: 'white' }}>
-              Evolução Científica{' '}
-              <span style={{ color: '#4B7BF5' }}>Avançada.</span>
-            </h2>
-          </div>
-
-          {/* Mapa Fisiometabólico */}
-          <div className="rounded-3xl p-6 lg:p-10 mb-6 relative overflow-hidden"
-            style={{ background: '#111111', border: '1px solid rgba(255,255,255,0.08)' }}>
-            <div className="absolute top-0 left-0 right-0 h-px" style={{ background: 'linear-gradient(90deg, transparent, rgba(75,123,245,0.5), transparent)' }} />
-            <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 mb-8">
-              <div>
-                <span className="font-sans text-xs uppercase tracking-widest px-3 py-1.5 rounded-full inline-block mb-4"
-                  style={{ background: 'rgba(75,123,245,0.15)', color: '#7BA7E8', border: '1px solid rgba(75,123,245,0.25)' }}>
-                  8 Semanas · 2 Encontros
-                </span>
-                <h3 className="font-sans font-bold text-white" style={{ fontSize: '1.4rem' }}>
-                  Mapa Fisiometabólico Veltron
-                </h3>
-                <p className="italic mt-2" style={{ color: '#7BA7E8', fontSize: '0.9rem' }}>o raio-x completo: do seu movimento à sua célula</p>
-              </div>
-
-            </div>
-            <p className="text-white/60 leading-relaxed mb-8" style={{ fontSize: '0.95rem', maxWidth: 700 }}>
-              A análise mais completa da Veltron: junta biomecânica, lactato e metabolômica num retrato só do seu corpo. São <span className="text-white font-semibold">2 encontros ao longo de 4 a 8 semanas</span> pra achar os gargalos escondidos que causam fadiga precoce e seguram o seu rendimento.
-            </p>
-            <p className="font-sans text-xs text-white/30 uppercase tracking-widest mb-4">Inclui 1 Mapa Fisiometabólico completo no ciclo</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3">
-              {[
-                'Análise biomecânica completa por IA (vídeo)',
-                'Limiares de lactato medidos no sangue',
-                'Leitura metabolômica de saliva ou urina (centenas de marcadores)',
-              ].map((item, i) => (
-                <div key={i} className="flex items-start gap-3">
-                  <span style={{ color: '#4B7BF5', marginTop: '2px', flexShrink: 0 }}>✦</span>
-                  <p className="text-white/60 text-sm leading-relaxed">{item}</p>
-                </div>
-              ))}
-            </div>
-            <a href="#agendar" onClick={(e) => { e.preventDefault(); smoothScrollTo('agendar') }}
-              className="inline-flex items-center justify-center gap-3 mt-8 hover:opacity-90 transition-opacity"
-              style={{ background: '#4B7BF5', borderRadius: 99, padding: '14px 28px', color: 'white', fontWeight: 700, fontSize: '0.85rem', letterSpacing: '1px', textDecoration: 'none' }}>
-              QUERO O MAPA FISIOMETABÓLICO
-              <ArrowRight size={16} />
-            </a>
-          </div>
-
-          {/* Veltron Evolution — premium */}
-          <div className="rounded-3xl p-6 lg:p-10 relative overflow-hidden"
-            style={{ background: '#111111', border: '1px solid rgba(75,123,245,0.4)', boxShadow: '0 0 50px rgba(75,123,245,0.1)' }}>
-            <div className="absolute top-0 left-0 right-0" style={{ height: '3px', background: 'linear-gradient(90deg, transparent, #4B7BF5, transparent)' }} />
-            <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 mb-8">
-              <div>
-                <div className="flex items-center gap-3 mb-4">
-                  <span className="font-sans text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full"
-                    style={{ background: '#4B7BF5', color: 'white' }}>
-                    Premium · 6 Meses
-                  </span>
-                </div>
-                <h3 className="font-sans font-bold text-white" style={{ fontSize: '1.4rem' }}>
-                  Veltron Evolution
-                </h3>
-                <p className="italic mt-2" style={{ color: '#7BA7E8', fontSize: '0.9rem' }}>acompanhamento de 6 meses: avalia, ajusta e reavalia sempre</p>
-              </div>
-
-            </div>
-            <p className="text-white/60 leading-relaxed mb-8" style={{ fontSize: '0.95rem', maxWidth: 700 }}>
-              Acompanhamento científico contínuo: <span className="text-white font-semibold">6 encontros ao longo de 6 meses</span>, com reavaliações e suporte ativo pra ajustar o seu treino o tempo todo. Para atletas de elite e entusiastas de alta performance.
-            </p>
-            <p className="font-sans text-xs text-white/30 uppercase tracking-widest mb-4">Inclui 2 Mapas Fisiometabólicos completos no ciclo</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3">
-              {[
-                'Leitura metabolômica de saliva ou urina (centenas de marcadores)',
-                'Reavaliações de biomecânica e lactato ao longo do programa',
-                'Painel com a evolução das suas métricas',
-              ].map((item, i) => (
-                <div key={i} className="flex items-start gap-3">
-                  <span style={{ color: '#4B7BF5', marginTop: '2px', flexShrink: 0 }}>✦</span>
-                  <p className="text-white/60 text-sm leading-relaxed">{item}</p>
-                </div>
-              ))}
-            </div>
-            <a href="#agendar" onClick={(e) => { e.preventDefault(); smoothScrollTo('agendar') }}
-              className="inline-flex items-center justify-center gap-3 mt-8 hover:opacity-90 transition-opacity"
-              style={{ background: 'white', borderRadius: 99, padding: '14px 28px', color: '#0A2463', fontWeight: 700, fontSize: '0.85rem', letterSpacing: '1px', textDecoration: 'none' }}>
-              QUERO O VELTRON EVOLUTION
-              <ArrowRight size={16} color="#0A2463" />
-            </a>
-          </div>
-
-        </div>
-      </section>
+      {/* ─── AVALIAÇÕES E PROGRAMAS (preços: components/Precos.jsx) ─── */}
+      <Precos />
 
       {/* CTA */}
       <section id="agendar" className="py-16 lg:py-24 xl:py-32 px-6" style={{ background: '#0d0d0d' }}>
@@ -763,12 +559,9 @@ export default function Ciclismo() {
                   <select value={form.plano} onChange={(e) => setForm({ ...form, plano: e.target.value })}
                     style={{ border: '1px solid rgba(255,255,255,0.1)', borderRadius: 12, padding: '12px 16px', fontSize: '0.95rem', outline: 'none', fontFamily: 'DM Sans, sans-serif', color: 'white', background: '#1a1a1a', colorScheme: 'dark' }}>
                     <option value="" style={{ background: '#1a1a1a', color: 'white' }}>Selecione</option>
-                    <option value="express" style={{ background: '#1a1a1a', color: 'white' }}>Avaliação Express — R$250</option>
-                    <option value="performance" style={{ background: '#1a1a1a', color: 'white' }}>Avaliação Performance — R$450</option>
-                    <option value="reavaliacao" style={{ background: '#1a1a1a', color: 'white' }}>Reavaliação / Follow-up — R$290</option>
-                    <option value="mapa" style={{ background: '#1a1a1a', color: 'white' }}>Mapa Fisiometabólico</option>
-                    <option value="evolution" style={{ background: '#1a1a1a', color: 'white' }}>Veltron Evolution</option>
-                    <option value="nao-sei" style={{ background: '#1a1a1a', color: 'white' }}>Ainda não sei</option>
+                    {planosDoFormulario.map((k) => (
+                      <option key={k} value={k} style={{ background: '#1a1a1a', color: 'white' }}>{planoLabels[k]}</option>
+                    ))}
                   </select>
                 </div>
                 <div className="flex flex-col gap-2">
