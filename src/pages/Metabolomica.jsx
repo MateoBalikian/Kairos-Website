@@ -172,7 +172,7 @@ export default function Metabolomica() {
             {[
               {
                 nome: 'Painel salivar',
-                numero: '11 marcadores',
+                numero: '11 metabólitos',
                 prazo: 'Resultado do laboratório em 10 dias',
                 desc: 'Três domínios: construção muscular, energia e resistência, queima de gordura. É a porta de entrada, indicada para quem treina com regularidade e quer começar a medir.',
               },

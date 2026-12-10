@@ -9,7 +9,7 @@ import LaudoExemplo from '../components/LaudoExemplo'
 import EntendaCiencia from '../components/EntendaCiencia'
 import Precos from '../components/Precos'
 import { mediaUrl, supabase } from '../lib/supabase'
-import { planoLabels, planosDoFormulario, objetivoLabels, buildLeadMessage, introEsporte } from '../lib/leadLabels'
+import { planoLabels, planosDoFormularioCiclismo, objetivoLabels, buildLeadMessage, introEsporte } from '../lib/leadLabels'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -495,7 +495,7 @@ export default function Ciclismo() {
       <LaudoExemplo esporte="ciclismo" />
 
       {/* ─── AVALIAÇÕES E PROGRAMAS (preços: components/Precos.jsx) ─── */}
-      <Precos />
+      <Precos ciclismo />
 
       {/* CTA */}
       <section id="agendar" className="py-16 lg:py-24 xl:py-32 px-6" style={{ background: '#0d0d0d' }}>
@@ -559,7 +559,7 @@ export default function Ciclismo() {
                   <select value={form.plano} onChange={(e) => setForm({ ...form, plano: e.target.value })}
                     style={{ border: '1px solid rgba(255,255,255,0.1)', borderRadius: 12, padding: '12px 16px', fontSize: '0.95rem', outline: 'none', fontFamily: 'DM Sans, sans-serif', color: 'white', background: '#1a1a1a', colorScheme: 'dark' }}>
                     <option value="" style={{ background: '#1a1a1a', color: 'white' }}>Selecione</option>
-                    {planosDoFormulario.map((k) => (
+                    {planosDoFormularioCiclismo.map((k) => (
                       <option key={k} value={k} style={{ background: '#1a1a1a', color: 'white' }}>{planoLabels[k]}</option>
                     ))}
                   </select>

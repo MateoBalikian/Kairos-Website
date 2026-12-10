@@ -5,17 +5,19 @@
 export const planoLabels = {
   essencial: 'Avaliação Essencial — R$350',
   performance: 'Avaliação Performance — R$690',
-  completo: 'Avaliação Completa (Wingate + lactato mínimo) — R$840',
+  'cycling-ai': 'Veltron Cycling AI (limiar de lactato + biomecânica + Wingate em sessão separada) — R$840',
   'fitness-11': 'Metabolômica Fitness 11 (saliva) — R$1.450',
   'bioscan-100': 'Metabolômica BioScan 100 (urina) — R$2.250',
   'perf-bioscan': 'Performance + BioScan 100 — R$2.650',
   reavaliacao: 'Reavaliação — 30% de desconto',
   pro6m: 'Pro 6M Bike · Run · Swim — de R$3.290 por R$2.390 (6x R$398,33)',
-  'pro6m-tri': 'Tri Pro 6M — de R$3.690 por R$2.590 (6x R$431,67)',
-  'pro6m-urina': 'Pro 6M com urina — de R$3.690 por R$2.890 (Tri R$3.090)',
+  'pro6m-tri': 'Tri Pro 6M — de R$4.290 por R$3.090 (6x R$515)',
+  'pro6m-bioscan': 'Pro 6M com BioScan 100 — de R$3.690 por R$2.890 (Tri: de R$4.590 por R$3.590)',
   'pro6m-completo': 'Pro 6M Completo — de R$4.990 por R$3.790 (6x R$631,67)',
-  'pro6m-tri-completo': 'Tri Pro 6M Completo — de R$5.390 por R$3.990 (6x R$665)',
+  'pro6m-tri-completo': 'Tri Pro 6M Completo — de R$5.890 por R$4.490 (6x R$748,33)',
   // chaves antigas, para leads que ainda cheguem com elas
+  completo: 'Avaliação Completa (antiga)',
+  'pro6m-urina': 'Pro 6M com urina (antigo)',
   express: 'Avaliação Express (antiga)',
   mapa: 'Mapa Fisiometabólico (antigo)',
   evolution: 'Veltron Evolution (antigo)',
@@ -24,8 +26,13 @@ export const planoLabels = {
 
 // Opções do campo "Plano de interesse" dos formulários (na ordem em que aparecem).
 export const planosDoFormulario = [
-  'essencial', 'performance', 'completo', 'fitness-11', 'bioscan-100', 'perf-bioscan', 'reavaliacao',
-  'pro6m', 'pro6m-tri', 'pro6m-urina', 'pro6m-completo', 'pro6m-tri-completo', 'nao-sei',
+  'essencial', 'performance', 'fitness-11', 'bioscan-100', 'perf-bioscan', 'reavaliacao',
+  'pro6m', 'pro6m-tri', 'pro6m-bioscan', 'pro6m-completo', 'pro6m-tri-completo', 'nao-sei',
+]
+
+// No ciclismo entra o Veltron Cycling AI (só existe nessa modalidade), logo depois da Performance.
+export const planosDoFormularioCiclismo = [
+  ...planosDoFormulario.slice(0, 2), 'cycling-ai', ...planosDoFormulario.slice(2),
 ]
 
 export const objetivoLabels = {
