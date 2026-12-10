@@ -1,7 +1,8 @@
 import { ArrowRight } from 'lucide-react'
 
-// Preços do site — Tabela Consolidada Veltron v1.6 (09/12/2026).
-// Mesmo bloco nas páginas Corrida, Natação e Ciclismo: mudou preço, muda só aqui.
+// Preços do site — Tabela Consolidada Veltron v1.6 (09/12/2026), com a revisão de 10/12/2026 (Tri = versão de uma
+// modalidade + R$ 700; Veltron Cycling AI só no ciclismo). Mesmo bloco nas páginas Corrida, Natação e Ciclismo:
+// mudou preço, muda só aqui. `ciclismo` mostra o card do Veltron Cycling AI.
 
 const irParaAgendar = (e) => {
   e.preventDefault()
@@ -30,20 +31,20 @@ const AVULSAS = [
     botao: 'QUERO MINHA AVALIAÇÃO',
   },
   {
-    selo: 'Completo', preco: 'R$840', titulo: 'Avaliação Completa',
-    frase: 'a Performance + Wingate e lactato mínimo',
-    texto: 'Tudo da Avaliação Performance, mais o teste de Wingate e o lactato mínimo.',
-    foco: 'Foco: retrato completo do seu desempenho.',
-    itens: ['Tudo da Avaliação Performance', 'Teste de Wingate (potência máxima)', 'Lactato mínimo', 'Relatório técnico integrado'],
-    ideal: 'Ideal para quem compete e quer o retrato mais completo.',
+    selo: 'Só ciclismo', preco: 'R$840', titulo: 'Veltron Cycling AI', soCiclismo: true,
+    frase: 'a Performance + Wingate, em sessão separada',
+    texto: 'Tudo da Avaliação Performance, mais o teste de Wingate de potência máxima, feito em outra sessão.',
+    foco: 'Foco: retrato completo do seu desempenho no pedal.',
+    itens: ['Tudo da Avaliação Performance', 'Teste de Wingate (potência máxima)', 'Wingate em sessão separada', 'Relatório técnico integrado'],
+    ideal: 'Ideal para ciclistas que competem e querem o retrato mais completo.',
     botao: 'QUERO MINHA AVALIAÇÃO',
   },
   {
     selo: 'Metabolômica', preco: 'R$1.450', titulo: 'Metabolômica Fitness 11',
-    frase: 'painel de saliva com 11 marcadores',
-    texto: 'Leitura de 11 marcadores da sua saliva ligados a energia, recuperação e adaptação ao treino.',
+    frase: 'painel de saliva com 11 metabólitos',
+    texto: 'Leitura de 11 metabólitos da sua saliva ligados a energia, recuperação e adaptação ao treino.',
     foco: 'Foco: como o seu corpo responde ao treino.',
-    itens: ['Coleta de saliva', '11 marcadores', 'Relatório com a leitura dos marcadores', 'Orientações de treino e recuperação'],
+    itens: ['Coleta de saliva', '11 metabólitos', 'Relatório com a leitura dos metabólitos', 'Orientações de treino e recuperação'],
     ideal: 'Ideal para acompanhar recuperação e carga de treino.',
     botao: 'QUERO A METABOLÔMICA',
   },
@@ -62,25 +63,26 @@ const AVULSAS = [
     texto: 'Refazemos a mesma avaliação depois de um ciclo de treino e comparamos com a anterior, com 30% de desconto sobre a avaliação.',
     foco: 'Exemplo: Reavaliação Performance por R$483.',
     itens: ['Repetição completa do protocolo', 'Comparativo com a avaliação anterior', 'Evolução das métricas', 'Ajuste de zonas e prescrição'],
-    ideal: 'Para quem já fez uma avaliação Veltron (4 a 8 semanas depois).',
+    ideal: 'Para quem já fez uma avaliação Veltron (6 a 12 semanas depois).',
     botao: 'QUERO MINHA REAVALIAÇÃO',
   },
 ]
 
 const PRO6M = [
-  { plano: 'Bike · Run · Swim Pro 6M (saliva)', de: 'R$3.290', por: 'R$2.390', parcela: '6x R$398,33', desconto: '27%' },
-  { plano: 'Tri Pro 6M (saliva)', de: 'R$3.690', por: 'R$2.590', parcela: '6x R$431,67', desconto: '30%' },
-  { plano: 'Pro 6M com urina no lugar da saliva', de: 'R$3.690', por: 'R$2.890 (Tri: R$3.090)', parcela: '6x R$481,67 (Tri: 6x R$515)', desconto: '22%' },
-  { plano: 'Pro 6M Completo (saliva + urina)', de: 'R$4.990', por: 'R$3.790', parcela: '6x R$631,67', desconto: '24%' },
-  { plano: 'Tri Pro 6M Completo', de: 'R$5.390', por: 'R$3.990', parcela: '6x R$665', desconto: '26%' },
+  { plano: 'Bike · Run · Swim Pro 6M (Fitness 11)', de: 'R$3.290', por: 'R$2.390', parcela: '6x R$398,33', desconto: '27%' },
+  { plano: 'Tri Pro 6M (Fitness 11)', de: 'R$4.290', por: 'R$3.090', parcela: '6x R$515', desconto: '28%' },
+  { plano: 'Pro 6M com BioScan 100 no lugar do Fitness 11', de: 'R$3.690 (Tri: R$4.590)', por: 'R$2.890 (Tri: R$3.590)', parcela: '6x R$481,67 (Tri: 6x R$598,33)', desconto: '22%' },
+  { plano: 'Pro 6M Completo (Fitness 11 + BioScan 100)', de: 'R$4.990', por: 'R$3.790', parcela: '6x R$631,67', desconto: '24%' },
+  { plano: 'Tri Pro 6M Completo', de: 'R$5.890', por: 'R$4.490', parcela: '6x R$748,33', desconto: '24%' },
 ]
 
 const GRUPO = [
   ['Bike · Run · Swim Pro 6M', 'R$2.390', 'R$2.151', 'R$2.031,50', 'R$1.912'],
-  ['Tri Pro 6M', 'R$2.590', 'R$2.331', 'R$2.201,50', 'R$2.072'],
-  ['Pro 6M com urina', 'R$2.890', 'R$2.601', 'R$2.456,50', 'R$2.312'],
+  ['Tri Pro 6M', 'R$3.090', 'R$2.781', 'R$2.626,50', 'R$2.472'],
+  ['Pro 6M com BioScan 100', 'R$2.890', 'R$2.601', 'R$2.456,50', 'R$2.312'],
+  ['Tri Pro 6M com BioScan 100', 'R$3.590', 'R$3.231', 'R$3.051,50', 'R$2.872'],
   ['Pro 6M Completo', 'R$3.790', 'R$3.411', 'R$3.221,50', 'R$3.032'],
-  ['Tri Pro 6M Completo', 'R$3.990', 'R$3.591', 'R$3.391,50', 'R$3.192'],
+  ['Tri Pro 6M Completo', 'R$4.490', 'R$4.041', 'R$3.816,50', 'R$3.592'],
 ]
 
 const Check = ({ forte }) => (
@@ -132,7 +134,7 @@ function CardAvulsa({ c }) {
 const th = 'font-sans text-xs uppercase tracking-widest text-white/40 font-semibold text-left px-4 py-3 whitespace-nowrap'
 const td = 'px-4 py-3 text-sm whitespace-nowrap'
 
-export default function Precos() {
+export default function Precos({ ciclismo = false }) {
   return (
     <>
       {/* ─── AVALIAÇÕES ─── */}
@@ -146,8 +148,12 @@ export default function Precos() {
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-            {AVULSAS.map((c) => <CardAvulsa key={c.titulo} c={c} />)}
+            {AVULSAS.filter((c) => ciclismo || !c.soCiclismo).map((c) => <CardAvulsa key={c.titulo} c={c} />)}
           </div>
+          <p className="text-white/40 text-xs mt-8 max-w-[760px]">
+            Opção à parte · lactato mínimo: substitui o protocolo de limiar de lactato para atletas que não podem ficar 48 h sem
+            treinar antes da avaliação. Vale para todas as modalidades. Consulte o valor.
+          </p>
         </div>
       </section>
 
@@ -221,7 +227,7 @@ export default function Precos() {
               </div>
             </div>
             <p className="text-white/70 text-sm mb-8">
-              Completo (saliva + urina): <span className="text-white/40 line-through">R$4.990</span>{' '}
+              Completo (Fitness 11 + BioScan 100): <span className="text-white/40 line-through">R$4.990</span>{' '}
               por <span className="text-white font-semibold">R$3.790</span>
             </p>
 
@@ -250,7 +256,7 @@ export default function Precos() {
               QUERO O PRO 6M
               <ArrowRight size={16} color="#0A2463" />
             </a>
-            <p className="text-white/30 text-xs mt-4">Triatlo e versão com urina também disponíveis. Valores por atleta.</p>
+            <p className="text-white/30 text-xs mt-4">Triatlo e versão com BioScan 100 também disponíveis. Valores por atleta.</p>
           </div>
 
           {/* Preço por atleta em grupo */}
