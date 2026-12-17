@@ -52,7 +52,7 @@ function GraficoMetabolomica() {
     <svg width="100%" viewBox="0 0 400 220" style={{ display: 'block' }}>
       <rect x="0" y="0" width="400" height="220" fill="#0d0d0d" rx="12" />
       <text x="200" y="18" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="11" fontWeight="700" fill="white">Analise de Componentes Principais (PCA)</text>
-      <text x="200" y="30" textAnchor="middle" fontFamily="DM Mono, monospace" fontSize="8" fill="rgba(255,255,255,0.3)" letterSpacing="1">Separação metabólica por RMN · Veltron</text>
+      <text x="200" y="30" textAnchor="middle" fontFamily="DM Mono, monospace" fontSize="8" fill="rgba(255,255,255,0.3)" letterSpacing="1">Separação metabólica por LC-MS/MS · Veltron</text>
       <line x1="30" y1="175" x2="380" y2="175" stroke="rgba(255,255,255,0.15)" strokeWidth="1" />
       <line x1="30" y1="40" x2="30" y2="175" stroke="rgba(255,255,255,0.15)" strokeWidth="1" />
       <text x="205" y="192" textAnchor="middle" fontFamily="DM Mono, monospace" fontSize="8" fill="rgba(255,255,255,0.3)">PC1 (14.4%)</text>
@@ -74,33 +74,33 @@ function GraficoMetabolomica() {
 const avaliacoes = [
   {
     tag: 'Visão Computacional',
-    titulo: 'Pose Estimation',
-    subtitulo: 'Rastreamento de 17 pontos articulares em 120 FPS',
+    titulo: 'Biomecânica computacional',
+    subtitulo: 'Rastreamento de 33 pontos do corpo em vídeo',
     problema: 'Você treina pela sensação, mas a câmera não mente. Oscilação vertical excessiva, ataque de calcanhar sob fadiga e assimetria de voo são invisíveis a olho nu — e custam minutos na sua prova.',
     oQueMede: 'Rastreamento biomecânico completo via visão computacional: Oscilação Vertical, Tempo de Contato com o Solo, Angulação de Ataque do Pé e Simetria L/R em tempo real.',
     oQueRevela: [
       'Oscilação vertical excessiva que desperdiça energia elástica',
       'Ataque de calcanhar como escolha técnica ou consequência da fadiga',
-      'Assimetria entre perna direita e esquerda que prediz lesão',
+      'Assimetria entre perna direita e esquerda: sinais de sobrecarga no movimento, antes de virarem dor ou lesão',
       'Degradação biomecânica acima da velocidade de limiar',
     ],
-    comoFazemos: 'Upload de vídeo em esteira ou outdoor. O algoritmo Veltron rastreia 17 pontos articulares frame a frame e gera relatório com índices de eficiência e alertas técnicos.',
+    comoFazemos: 'Upload de vídeo em esteira ou outdoor. O algoritmo Veltron rastreia 33 pontos do corpo frame a frame, com base em vídeo de baixo custo validado (Sousa et al., Sports Biomechanics, 2025), e gera relatório com índices de eficiência e alertas técnicos.',
     grafico: null,
     cor: '#4B7BF5',
   },
   {
     tag: 'Fisiologia',
-    titulo: 'Limiar de Lactato',
+    titulo: 'Fisiologia · limiar de lactato',
     subtitulo: 'A intensidade exata onde a fadiga começa',
     problema: 'Seu pace de GPS não sabe onde está o seu limiar. Você pode estar treinando na zona errada há meses — acumulando fadiga crônica ou subutilizando seu potencial aeróbico.',
-    oQueMede: 'O ponto exato de velocidade onde o lactato sanguíneo começa a acumular mais rápido do que o corpo remove. Base científica para prescrição de zonas de treino individuais.',
+    oQueMede: 'O ponto exato de velocidade onde o lactato sanguíneo começa a acumular mais rápido do que o corpo remove. Base para as suas cinco zonas de treino, Z1 a Z5, com limites tirados do LL1 e do LL2 medidos em você.',
     oQueRevela: [
-      'Sua vLT1 e vLT2 reais — não estimativas de app',
+      'Sua vLL1 e vLL2 reais — não estimativas de app',
       'Por que você trava no final de provas mesmo parecendo bem treinado',
       'Como distribuir intensidade em treinos longos sem acumular fadiga',
       'O ritmo sustentável real para cada distância de prova',
     ],
-    comoFazemos: 'Protocolo incremental em esteira com coletas de sangue capilar a cada estágio. Análise da cinética do lactato com identificação de LT1 e LT2/MLSS. Conduzido na Veltron com pesquisadores.',
+    comoFazemos: 'Protocolo incremental em esteira, com microamostra de sangue capilar da polpa digital (ponta do dedo) ou do lóbulo auricular (lóbulo da orelha), inócua ao avaliado, a cada estágio. Antes do teste, 48 h sem treino intenso; quem não pode parar faz a opção do lactato mínimo, que não depende da reserva de glicogênio. Análise da cinética do lactato com identificação de LL1 e LL2/MLSS. Conduzido na Veltron com pesquisadores.',
     grafico: 'lactato',
     cor: '#4B7BF5',
   },
@@ -109,14 +109,14 @@ const avaliacoes = [
     titulo: 'Metabolômica',
     subtitulo: 'Metabólitos que revelam o que nenhum teste convencional enxerga',
     problema: 'Fadiga persistente, recuperação lenta, desempenho estagnado. Os exames convencionais voltam normais. Mas o problema está no metabolismo — e só a metabolômica consegue mapear.',
-    oQueMede: 'Perfil metabólico completo via Ressonância Magnética Nuclear: metabólitos envolvidos em recuperação, adaptação ao treino, deficiências nutricionais e status energético celular.',
+    oQueMede: 'Painel de 11 metabólitos na saliva (Fitness 11) ou 100 na urina (BioScan 100), lidos em cinco domínios com nota de 0 a 10: metabólitos de recuperação, inflamação e estresse oxidativo que ajudam a ajustar a carga (Salgueiro et al., Metabolomics, 2025).',
     oQueRevela: [
       'Deficiências nutricionais invisíveis que limitam recuperação',
       'Status de adaptação muscular ao volume de treino atual',
-      'Marcadores de overtraining antes dos sintomas aparecerem',
+      'Metabólitos de recuperação, inflamação e estresse oxidativo que ajudam a ajustar a carga',
       'Assinatura metabólica individual para otimização de suplementação',
     ],
-    comoFazemos: 'Coleta simples de saliva ou urina com análise por RMN de alta resolução. Relatório com mapeamento das principais vias metabólicas e recomendações individualizadas baseadas no seu perfil.',
+    comoFazemos: 'Coleta simples de saliva ou urina, com análise por espectrometria de massas (LC-MS/MS) na GENIKA Multiômicas. Relatório com a leitura dos metabólitos em cinco domínios e orientações de treino e recuperação.',
     grafico: 'metabolomica',
     cor: '#10b981',
   },
@@ -211,7 +211,7 @@ export default function Corrida() {
             A gente mede onde a sua corrida perde tempo, por que você apaga no fim e o pace certo pra treinar — no seu corpo, não no palpite do relógio.
           </p>
           <div className="hi flex flex-wrap gap-2 mt-5">
-            {['Pose Estimation', 'Limiar de Lactato', 'Metabolômica', 'Metatreadmill'].map(t => (
+            {['Biomecânica computacional', 'Fisiologia · limiar de lactato', 'Metabolômica', 'Metatreadmill'].map(t => (
               <span key={t} className="font-mono text-[11px] text-white/50 border border-white/15 rounded-full px-3 py-1"
                 style={{ backdropFilter: 'blur(4px)', background: 'rgba(255,255,255,0.04)' }}>{t}</span>
             ))}
@@ -246,16 +246,16 @@ export default function Corrida() {
                 <span style={{ color: '#4B7BF5' }}>Recordista mundial.</span>
               </h2>
               <p className="text-white/60 leading-relaxed mb-4" style={{ fontSize: '0.95rem' }}>
-                O norueguês Jakob Ingebrigtsen — recordista mundial dos 1500m e 5000m — tem no protocolo de limiar de lactato a base de toda a sua periodização de treino. Cada zona, cada intensidade, cada sessão é calibrada a partir dos dados reais do seu sangue.
+                O norueguês Jakob Ingebrigtsen — recordista mundial dos 1500m e 5000m — tem no protocolo de limiar de lactato a base de toda a sua periodização de treino. Cada zona, cada intensidade, cada sessão é calibrada a partir dos dados reais do seu sangue. É um exemplo público do uso do lactato no esporte, sem relação com a Veltron.
               </p>
               <p className="text-white/60 leading-relaxed mb-6" style={{ fontSize: '0.95rem' }}>
-                Essa não é uma tecnologia nova. Nossos pesquisadores e treinadores já conduziram atletas medalhistas olímpicos e campeões de campeonatos utilizando essa mesma tecnologia de limiar de lactato — agora potencializada com inteligência artificial pela Veltron.
+                Essa não é uma tecnologia nova: o limiar de lactato é usado há décadas no esporte de alto rendimento — agora potencializado com inteligência artificial pela Veltron.
               </p>
               <div className="flex flex-col gap-3">
                 {[
                   'Protocolo de lactato como base da periodização',
                   'Zonas de treino individualizadas por coleta real',
-                  'A mesma ciência dos recordistas mundiais — acessível pra você',
+                  'O mesmo princípio usado no alto rendimento — acessível pra você',
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-3">
                     <span style={{ color: '#4B7BF5', marginTop: '2px', flexShrink: 0 }}>✦</span>
@@ -395,7 +395,7 @@ export default function Corrida() {
                 <span className="font-bold" style={{ color: '#4B7BF5' }}>frame a frame.</span>
               </h2>
               <p className="text-white/50 text-sm leading-relaxed mb-6">
-                O algoritmo Veltron rastreia 17 pontos articulares em tempo real.
+                O algoritmo Veltron rastreia 33 pontos do corpo no vídeo.
                 Oscilação vertical, tempo de contato e angulação de ataque —
                 dados que nenhum GPS consegue capturar.
               </p>
@@ -416,7 +416,7 @@ export default function Corrida() {
             <div className="rounded-3xl overflow-hidden" style={{ border: '1px solid rgba(255,255,255,0.07)' }}>
               <img
                 src={mediaUrl('imgatletismoia.jpeg')}
-                alt="Pose Estimation - Análise Biomecânica Veltron"
+                alt="Biomecânica computacional - Análise Biomecânica Veltron"
                 style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
               />
             </div>
@@ -435,11 +435,11 @@ export default function Corrida() {
                 <span className="font-bold" style={{ color: '#4B7BF5' }}>onde os 3 se tornam 1.</span>
               </h2>
               <p className="text-white/50 text-base leading-relaxed mb-8">
-                Uma inteligência artificial desenvolvida para convergir biomecânica, limiar de lactato e metabolômica simultaneamente. Não entrega dados isolados — entrega o diagnóstico completo do corredor em um único laudo.
+                A convergência acontece quando o painel de metabolômica é contratado junto com a Fisiologia · limiar de lactato e a Biomecânica computacional (Performance + Fitness 11, Performance + BioScan 100, os dois painéis ou o Pro 6M). Aí o laudo junta as três leituras em zonas de treino reais, ajustes de posição e técnica, e recuperação e carga. Sem o painel, cada leitura vem separada.
               </p>
               <div className="flex flex-col gap-4">
                 {[
-                  { titulo: 'Converge os 3 pilares', desc: 'Biomecânica + Lactato + Metabolômica analisados em conjunto, não separadamente.' },
+                  { titulo: 'Converge os 3 pilares', desc: 'Biomecânica computacional + Fisiologia · limiar de lactato + Metabolômica lidas em conjunto, quando o painel entra no pacote.' },
                   { titulo: 'Interpreta padrões', desc: 'Identifica em qual velocidade o colapso técnico e o aumento de lactato se encontram.' },
                   { titulo: 'Gera o diagnóstico', desc: 'Aponta o ponto exato onde sua economia de corrida colapsa — e o que fazer para mudar isso.' },
                 ].map((item, i) => (
@@ -461,9 +461,9 @@ export default function Corrida() {
             <div className="rounded-3xl p-6 lg:p-8 flex flex-col gap-4" style={{ background: '#111111', border: '1px solid rgba(255,255,255,0.07)' }}>
               <div className="flex flex-col gap-3">
                 {[
-                  { tag: 'Biomecânica', titulo: 'Pose Estimation', cor: '#4B7BF5' },
-                  { tag: 'Fisiologia', titulo: 'Limiar de Lactato', cor: '#4B7BF5' },
-                  { tag: 'Metabolômica', titulo: 'Assinatura Molecular', cor: '#4B7BF5' },
+                  { tag: 'Biomecânica', titulo: 'Biomecânica computacional', cor: '#4B7BF5' },
+                  { tag: 'Fisiologia', titulo: 'Fisiologia · limiar de lactato', cor: '#4B7BF5' },
+                  { tag: 'Metabolômica', titulo: 'Metabolômica', cor: '#4B7BF5' },
                 ].map((item, i) => (
                   <div key={i}>
                     <div className="flex items-center gap-4 rounded-2xl px-5 py-4"
@@ -504,8 +504,8 @@ export default function Corrida() {
                   <p className="font-bold text-white text-base">Veltron Engine AI</p>
                 </div>
                 <div className="ml-auto">
-                  <p className="text-xs text-white/60 text-right">Diagnóstico</p>
-                  <p className="text-sm font-bold text-white text-right">Integrado</p>
+                  <p className="text-xs text-white/60 text-right">Convergência</p>
+                  <p className="text-sm font-bold text-white text-right">com o painel</p>
                 </div>
               </div>
             </div>

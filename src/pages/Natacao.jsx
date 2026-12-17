@@ -21,8 +21,8 @@ const diferenciais = [
         <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" />
       </svg>
     ),
-    titulo: 'Pose Estimation na Natação',
-    desc: 'Nossa IA identifica 17 pontos articulares em tempo real, sem marcadores no corpo. Oscilação, alinhamento e assimetria de braçada — mapeados frame a frame com precisão submilimétrica.',
+    titulo: 'Biomecânica computacional na natação',
+    desc: 'Nossa IA identifica 33 pontos do corpo no vídeo, sem marcadores no corpo. Oscilação, alinhamento e assimetria de braçada — mapeados frame a frame, com base em vídeo de baixo custo validado (Sousa et al., Sports Biomechanics, 2025).',
     cor: '#4B7BF5',
     cta: 'Envie seu vídeo',
     link: '/pose-estimation',
@@ -34,8 +34,8 @@ const diferenciais = [
         <circle cx="12" cy="12" r="10" /><path d="M8 12h8M12 8v8" />
       </svg>
     ),
-    titulo: 'Limiar de Lactato',
-    desc: 'Identificamos seus domínios de intensidade reais — Moderado, Pesado e Severo — com coleta capilar a cada estágio. Zonas de treino baseadas em biologia, não em estimativa.',
+    titulo: 'Fisiologia · limiar de lactato',
+    desc: 'Identificamos o seu LL1 e o seu LL2 com microamostra de sangue capilar da polpa digital (ponta do dedo) ou do lóbulo auricular (lóbulo da orelha), inócua ao avaliado, a cada estágio. Daí saem as suas cinco zonas de treino, Z1 a Z5: baseadas em biologia, não em estimativa. Antes do teste, 48 h sem treino intenso; quem não pode parar faz a opção do lactato mínimo.',
     cor: '#4B7BF5',
     cta: 'Agende sua análise',
     link: '/limiar-de-lactato',
@@ -47,8 +47,8 @@ const diferenciais = [
         <path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2v-4M9 21H5a2 2 0 0 1-2-2v-4m0 0h18" />
       </svg>
     ),
-    titulo: 'Assinatura Molecular',
-    desc: 'Metabólitos que revelam recuperação, adaptação e deficiências invisíveis nos exames convencionais. Inflamação e overtraining aparecem semanas antes do sintoma — preditivo, não reativo.',
+    titulo: 'Metabolômica',
+    desc: '11 metabólitos na saliva (Fitness 11) ou 100 na urina (BioScan 100), lidos em cinco domínios com nota de 0 a 10: metabólitos de recuperação, inflamação e estresse oxidativo que ajudam a ajustar a carga (Salgueiro et al., Metabolomics, 2025).',
     cor: '#4B7BF5',
     cta: 'Agende sua análise',
     link: '/metabolomica',
@@ -61,7 +61,7 @@ const diferenciais = [
       </svg>
     ),
     titulo: 'Veltron Engine AI',
-    desc: 'Nossa IA converge biomecânica, lactato e metabolômica em um único diagnóstico. Identifica o ponto exato onde sua técnica colapsa — e o que fazer para mudar isso.',
+    desc: 'Quando o painel de metabolômica é contratado junto com a Fisiologia · limiar de lactato e a Biomecânica computacional, a nossa IA converge as três leituras num laudo só. Sem o painel, cada leitura vem separada.',
     cor: '#4B7BF5',
     cta: 'Conheça a tecnologia',
     link: '#contato',
@@ -73,7 +73,7 @@ const metricas = [
   { icon: (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>), titulo: 'Índice SWOLF', desc: 'Tempo + número de braçadas por comprimento. Quanto menor o número, maior a eficiência.' },
   { icon: (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>), titulo: 'Alinhamento Axial', desc: 'Posição do eixo corporal na fase de deslize. Base da hidrodinâmica e da estabilidade no water.' },
   { icon: (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>), titulo: 'Antebraço Vertical Precoce (EVF)', desc: 'Angulação do antebraço após o catch. O principal indicador de eficiência propulsiva da braçada.' },
-  { icon: (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>), titulo: 'Domínios de Intensidade', desc: 'Moderado, Pesado e Severo — mapeados pela cinética do lactato. Treino prescrito com precisão de laboratório.' },
+  { icon: (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>), titulo: 'Zonas de treino Z1 a Z5', desc: 'Cinco zonas, com limites tirados do LL1 e do LL2 medidos em você, pela cinética do lactato.' },
 ]
 
 
@@ -226,7 +226,7 @@ export default function Natacao() {
               A Tríade da Excelência Veltron.
             </h2>
             <p className="mt-4 text-[#4A4A47] leading-relaxed" style={{ fontSize: '1.05rem' }}>
-              Visão Computacional, Perfilagem Metabólica Invasiva e Veltron Engine AI — integradas em um único diagnóstico de alta precisão.
+              Biomecânica computacional, Fisiologia · limiar de lactato e Metabolômica — três leituras que convergem num único laudo quando o painel metabolômico entra no pacote.
             </p>
           </div>
 
@@ -297,11 +297,11 @@ export default function Natacao() {
                 <span className="font-bold" style={{ color: '#4B7BF5' }}>onde os 3 se tornam 1.</span>
               </h2>
               <p className="text-white/50 text-base leading-relaxed mb-8">
-                Uma inteligência artificial desenvolvida para convergir biomecânica, limiar de lactato e metabolômica simultaneamente. Não entrega dados isolados — entrega o diagnóstico completo do atleta em um único laudo.
+                A convergência acontece quando o painel de metabolômica é contratado junto com a Fisiologia · limiar de lactato e a Biomecânica computacional (Performance + Fitness 11, Performance + BioScan 100, os dois painéis ou o Pro 6M). Aí o laudo junta as três leituras em zonas de treino reais, ajustes de posição e técnica, e recuperação e carga. Sem o painel, cada leitura vem separada.
               </p>
               <div className="flex flex-col gap-4">
                 {[
-                  { titulo: 'Converge os 3 pilares', desc: 'Biomecânica + Lactato + Metabolômica analisados em conjunto, não separadamente.' },
+                  { titulo: 'Converge os 3 pilares', desc: 'Biomecânica computacional + Fisiologia · limiar de lactato + Metabolômica lidas em conjunto, quando o painel entra no pacote.' },
                   { titulo: 'Interpreta padrões', desc: 'Identifica correlações invisíveis à análise humana isolada de cada dado.' },
                   { titulo: 'Gera o diagnóstico', desc: 'Aponta o ponto exato onde a técnica colapsa e o que fazer para mudar isso.' },
                 ].map((item, i) => (
@@ -326,9 +326,9 @@ export default function Natacao() {
               style={{ background: '#111111', border: '1px solid rgba(255,255,255,0.07)' }}>
               <div className="flex flex-col gap-3">
                 {[
-                  { tag: 'Biomecânica', titulo: 'Pose Estimation', cor: '#4B7BF5' },
-                  { tag: 'Fisiologia', titulo: 'Limiar de Lactato', cor: '#4B7BF5' },
-                  { tag: 'Metabolômica', titulo: 'Assinatura Molecular', cor: '#4B7BF5' },
+                  { tag: 'Biomecânica', titulo: 'Biomecânica computacional', cor: '#4B7BF5' },
+                  { tag: 'Fisiologia', titulo: 'Fisiologia · limiar de lactato', cor: '#4B7BF5' },
+                  { tag: 'Metabolômica', titulo: 'Metabolômica', cor: '#4B7BF5' },
                 ].map((item, i) => (
                   <>
                     <div key={i} className="flex items-center gap-4 rounded-2xl px-5 py-4"
@@ -372,8 +372,8 @@ export default function Natacao() {
                   <p className="font-bold text-white text-base">Veltron Engine AI</p>
                 </div>
                 <div className="ml-auto">
-                  <p className="text-xs text-white/60 text-right">Diagnóstico</p>
-                  <p className="text-sm font-bold text-white text-right">Integrado</p>
+                  <p className="text-xs text-white/60 text-right">Convergência</p>
+                  <p className="text-sm font-bold text-white text-right">com o painel</p>
                 </div>
               </div>
             </div>
@@ -392,7 +392,7 @@ export default function Natacao() {
                 <span className="font-bold" style={{ color: '#4B7BF5' }}>Esqueleto em ação</span>
               </h2>
               <p className="text-white/55 text-base leading-relaxed mb-6">
-                A IA Veltron reconstrói o gesto técnico através de Pose Estimation sub-milimétrica. Monitoramos a Neutralidade Postural Axial e a resiliência mecânica em tempo real, sem necessidade de marcadores físicos.
+                A IA Veltron reconstrói o gesto técnico através da Biomecânica computacional, com 33 pontos do corpo. Monitoramos a Neutralidade Postural Axial e a resiliência mecânica em tempo real, sem necessidade de marcadores físicos.
               </p>
               <ul className="space-y-3">
                 {[

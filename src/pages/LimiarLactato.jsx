@@ -3,6 +3,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import SegurancaTreino from '../components/SegurancaTreino'
 import { mediaUrl, supabase } from '../lib/supabase'
 import { buildLeadMessage } from '../lib/leadLabels'
 import { ArrowRight } from 'lucide-react'
@@ -92,20 +93,20 @@ export default function LimiarLactato() {
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
               <div className="rounded-2xl p-6" style={{ background: '#F8F8F6', border: '1px solid #E5E5E2' }}>
-                <p className="font-sans font-bold text-lg mb-2" style={{ color: '#0A2463' }}>LT1 — Limiar Aeróbio</p>
+                <p className="font-sans font-bold text-lg mb-2" style={{ color: '#0A2463' }}>LL1 — Primeiro limiar</p>
                 <p className="text-sm text-[#4A4A47] leading-relaxed">
                   A intensidade máxima que você sustenta por horas. É a base do seu treino de resistência — seu ritmo de longão, de prova longa.
                 </p>
               </div>
               <div className="rounded-2xl p-6" style={{ background: '#F8F8F6', border: '1px solid #E5E5E2' }}>
-                <p className="font-sans font-bold text-lg mb-2" style={{ color: '#0A2463' }}>LT2 — Limiar Anaeróbio</p>
+                <p className="font-sans font-bold text-lg mb-2" style={{ color: '#0A2463' }}>LL2 — Segundo limiar</p>
                 <p className="text-sm text-[#4A4A47] leading-relaxed">
                   A intensidade acima da qual você "explode" em poucos minutos. Seu teto. É aqui que se define o pace de prova curta e os intervalados.
                 </p>
               </div>
             </div>
             <p className="text-[#4A4A47] leading-relaxed" style={{ fontSize: '1.05rem' }}>
-              Esses dois pontos definem todas as suas zonas de treino ideais — moderada, pesada e severa. Não é uma tabela genérica da internet: são os seus números, medidos do seu sangue.
+              Esses dois pontos definem as suas cinco zonas de treino, Z1 a Z5, com limites tirados do LL1 e do LL2 medidos em você. O LL2 é individual: a Veltron não usa os pontos fixos de 2 e 4 mmol/L. Não é uma tabela genérica da internet: são os seus números, medidos do seu sangue.
             </p>
           </div>
           <div style={{ border: '1px solid #E5E5E2', borderRadius: '24px', overflow: 'hidden', padding: '16px' }}>
@@ -176,13 +177,13 @@ export default function LimiarLactato() {
               ))}
               <line x1="280" y1="298" x2="280" y2="350" stroke="#22C55E" strokeWidth="2" strokeDasharray="6 4" />
               <rect x="240" y="335" width="80" height="24" rx="12" fill="#22C55E" fillOpacity="0.15" stroke="#22C55E" strokeWidth="1" />
-              <text x="280" y="351" textAnchor="middle" fill="#22C55E" fontSize="11" fontWeight="700" fontFamily="DM Sans, sans-serif">LT1</text>
+              <text x="280" y="351" textAnchor="middle" fill="#22C55E" fontSize="11" fontWeight="700" fontFamily="DM Sans, sans-serif">LL1</text>
               <line x1="440" y1="210" x2="440" y2="350" stroke="#EF4444" strokeWidth="2" strokeDasharray="6 4" />
               <rect x="400" y="335" width="80" height="24" rx="12" fill="#EF4444" fillOpacity="0.15" stroke="#EF4444" strokeWidth="1" />
-              <text x="440" y="351" textAnchor="middle" fill="#EF4444" fontSize="11" fontWeight="700" fontFamily="DM Sans, sans-serif">LT2</text>
-              <text x="200" y="55" textAnchor="middle" fill="rgba(255,255,255,0.2)" fontSize="10" fontFamily="DM Sans, sans-serif">ZONA AERÓBIA</text>
-              <text x="360" y="55" textAnchor="middle" fill="rgba(255,255,255,0.25)" fontSize="10" fontFamily="DM Sans, sans-serif">TRANSIÇÃO</text>
-              <text x="540" y="55" textAnchor="middle" fill="rgba(255,255,255,0.2)" fontSize="10" fontFamily="DM Sans, sans-serif">ZONA ANAERÓBIA</text>
+              <text x="440" y="351" textAnchor="middle" fill="#EF4444" fontSize="11" fontWeight="700" fontFamily="DM Sans, sans-serif">LL2</text>
+              <text x="200" y="55" textAnchor="middle" fill="rgba(255,255,255,0.2)" fontSize="10" fontFamily="DM Sans, sans-serif">ABAIXO DO LL1</text>
+              <text x="360" y="55" textAnchor="middle" fill="rgba(255,255,255,0.25)" fontSize="10" fontFamily="DM Sans, sans-serif">ENTRE LL1 E LL2</text>
+              <text x="540" y="55" textAnchor="middle" fill="rgba(255,255,255,0.2)" fontSize="10" fontFamily="DM Sans, sans-serif">ACIMA DO LL2</text>
               <rect x="80" y="60" width="200" height="280" fill="#22C55E" fillOpacity="0.02" />
               <rect x="280" y="60" width="160" height="280" fill="#EAB308" fillOpacity="0.02" />
               <rect x="440" y="60" width="210" height="280" fill="#EF4444" fillOpacity="0.02" />
@@ -191,15 +192,15 @@ export default function LimiarLactato() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
             <div className="rounded-2xl p-5 text-center" style={{ background: '#111111', border: '1px solid rgba(34,197,94,0.2)' }}>
-              <p className="font-sans font-bold text-sm" style={{ color: '#22C55E' }}>Abaixo do LT1</p>
+              <p className="font-sans font-bold text-sm" style={{ color: '#22C55E' }}>Abaixo do LL1</p>
               <p className="text-white/40 text-xs mt-1">Treino de base e recuperação</p>
             </div>
             <div className="rounded-2xl p-5 text-center" style={{ background: '#111111', border: '1px solid rgba(234,179,8,0.2)' }}>
-              <p className="font-sans font-bold text-sm" style={{ color: '#EAB308' }}>Entre LT1 e LT2</p>
+              <p className="font-sans font-bold text-sm" style={{ color: '#EAB308' }}>Entre LL1 e LL2</p>
               <p className="text-white/40 text-xs mt-1">Zona de desenvolvimento</p>
             </div>
             <div className="rounded-2xl p-5 text-center" style={{ background: '#111111', border: '1px solid rgba(239,68,68,0.2)' }}>
-              <p className="font-sans font-bold text-sm" style={{ color: '#EF4444' }}>Acima do LT2</p>
+              <p className="font-sans font-bold text-sm" style={{ color: '#EF4444' }}>Acima do LL2</p>
               <p className="text-white/40 text-xs mt-1">Alta intensidade — tempo limitado</p>
             </div>
           </div>
@@ -229,7 +230,7 @@ export default function LimiarLactato() {
               },
               {
                 titulo: 'Treinar errado custa caro',
-                desc: 'Treinar acima do limiar achando que está na zona leve causa overtraining, estagnação e lesão. Treinar abaixo achando que está no limiar desperdiça meses de evolução. Saber o número exato muda tudo.',
+                desc: 'Treinar sem saber onde está o seu limiar desperdiça meses de evolução: ou você fica abaixo do que poderia, ou passa dele sem perceber. Saber o número exato muda tudo.',
               },
             ].map((item, i) => (
               <div key={i} className="rounded-3xl p-6 lg:p-8" style={{ background: '#111111', border: '1px solid rgba(255,255,255,0.07)' }}>
@@ -238,6 +239,8 @@ export default function LimiarLactato() {
               </div>
             ))}
           </div>
+
+          <SegurancaTreino />
         </div>
       </section>
 
@@ -257,17 +260,17 @@ export default function LimiarLactato() {
               {
                 num: '01',
                 titulo: 'Agende e compareça',
-                desc: 'O teste é presencial em Maceió. Você agenda pelo formulário ou WhatsApp e comparece no dia marcado. Dura cerca de 40 minutos — venha com roupa de treino e tênis. Recomendamos estar descansado e hidratado, sem treino pesado nas últimas 24 horas.',
+                desc: 'O teste é presencial em Maceió. Você agenda pelo formulário ou WhatsApp e comparece no dia marcado. Dura cerca de 40 minutos — venha com roupa de treino e tênis. Recomendamos estar descansado e hidratado, sem treino intenso nas últimas 48 horas. Quem não pode parar faz a opção do lactato mínimo, que não depende da reserva de glicogênio.',
               },
               {
                 num: '02',
                 titulo: 'Protocolo incremental',
-                desc: 'Você começa em uma intensidade bem leve e a cada 3 minutos aumentamos um pouco o ritmo. A cada estágio, fazemos uma pequena coleta de sangue capilar no lóbulo da orelha — é uma picadinha rápida, praticamente indolor. Continuamos até o ponto onde o lactato dispara.',
+                desc: 'Você começa em uma intensidade bem leve e a cada 3 minutos aumentamos um pouco o ritmo. A cada estágio, fazemos uma coleta de microamostra de sangue capilar da polpa digital (ponta do dedo) ou do lóbulo auricular (lóbulo da orelha), inócua ao avaliado. Continuamos até o ponto onde o lactato dispara.',
               },
               {
                 num: '03',
                 titulo: 'Receba seu laudo',
-                desc: 'Em até 48 horas você recebe o laudo completo: seus valores de LT1 e LT2, a frequência cardíaca e velocidade (ou potência) correspondente a cada limiar, e suas zonas de treino individualizadas com recomendações práticas de prescrição.',
+                desc: 'Em até 48 horas você recebe o laudo completo: seus valores de LL1 e LL2, a frequência cardíaca e velocidade (ou potência) correspondente a cada limiar, e suas zonas de treino individualizadas com recomendações práticas de prescrição.',
               },
             ].map((item, i) => (
               <div key={i} className="grid grid-cols-1 lg:grid-cols-[120px_1fr] gap-6 lg:gap-16 py-10 lg:py-12"
@@ -298,10 +301,10 @@ export default function LimiarLactato() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {[
-              { titulo: 'LT1 e LT2 exatos', desc: 'Os dois limiares medidos diretamente do seu sangue, com a concentração de lactato em cada estágio do teste.' },
-              { titulo: 'FC de cada limiar', desc: 'A frequência cardíaca correspondente ao seu LT1 e LT2 — agora seu relógio vai mostrar zonas que fazem sentido.' },
+              { titulo: 'LL1 e LL2 exatos', desc: 'Os dois limiares medidos diretamente do seu sangue, com a concentração de lactato em cada estágio do teste.' },
+              { titulo: 'FC de cada limiar', desc: 'A frequência cardíaca correspondente ao seu LL1 e LL2 — agora seu relógio vai mostrar zonas que fazem sentido.' },
               { titulo: 'Velocidade ou Potência', desc: 'O pace (min/km) ou watts exatos de cada limiar. É o número que define seu treino intervalado e seu ritmo de prova.' },
-              { titulo: 'Zonas de treino ideais', desc: 'Suas zonas individualizadas — moderada, pesada e severa. Não é uma tabela genérica: cada zona é calculada a partir dos seus limiares medidos.' },
+              { titulo: 'Zonas de treino Z1 a Z5', desc: 'Suas cinco zonas individualizadas. Não é uma tabela genérica: os limites de cada zona são tirados do LL1 e do LL2 medidos em você.' },
               { titulo: 'Curva de lactato completa', desc: 'O gráfico mostrando como seu lactato subiu a cada estágio. Você vê exatamente onde seu corpo mudou de marcha.' },
               { titulo: 'Recomendações de treino', desc: 'Orientações práticas de como usar as zonas na sua planilha — o que treinar em cada zona e quanto tempo.' },
             ].map((item, i) => (

@@ -27,7 +27,7 @@ export default function PoseEstimation() {
     supabase.from('leads').insert([{ ...form, pagina: 'pose-estimation', created_at: new Date().toISOString() }])
       .then(({ error }) => { if (error) console.error('Falha ao registrar lead no Supabase:', error) })
     const msg = buildLeadMessage({
-      intro: `Sou *${form.nome}* e gostaria de saber mais sobre a análise biomecânica por Pose Estimation de vocês.`,
+      intro: `Sou *${form.nome}* e gostaria de saber mais sobre a análise de Biomecânica computacional de vocês.`,
       linhas: [['Mensagem', form.mensagem]],
       email: form.email,
     })
@@ -85,14 +85,14 @@ export default function PoseEstimation() {
                 <span style={{ color: '#0A2463' }}>Um laboratório de biomecânica.</span>
               </h2>
               <p className="text-[#4A4A47] leading-relaxed mb-6" style={{ fontSize: '1.05rem' }}>
-                Pose Estimation é uma tecnologia de Inteligência Artificial que identifica e rastreia os pontos articulares do corpo humano a partir de um vídeo comum. Frame a frame, a IA mapeia ombros, cotovelos, quadris, joelhos e tornozelos — construindo um esqueleto digital do atleta em movimento.
+                A Biomecânica computacional (pose estimation) é uma tecnologia de Inteligência Artificial que identifica e rastreia 33 pontos do corpo humano a partir de um vídeo comum, com base em vídeo de baixo custo validado (Sousa et al., Sports Biomechanics, 2025). Frame a frame, a IA mapeia ombros, cotovelos, quadris, joelhos e tornozelos — construindo um esqueleto digital do atleta em movimento.
               </p>
               <p className="text-[#4A4A47] leading-relaxed" style={{ fontSize: '1.05rem' }}>
                 Antes essa tecnologia exigia laboratórios com câmeras de captura de movimento que custam centenas de milhares de reais. Hoje a Veltron entrega o mesmo nível de análise a partir do vídeo do seu celular.
               </p>
             </div>
             <div style={{ border: '1px solid #E5E5E2', borderRadius: '24px', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }}>
-              <img src={mediaUrl('poseimg.png')} alt="Pose Estimation Veltron"
+              <img src={mediaUrl('poseimg.png')} alt="Biomecânica computacional Veltron"
                 style={{ width: '100%', height: 'auto', objectFit: 'contain', display: 'block' }} />
             </div>
           </div>
@@ -121,7 +121,7 @@ export default function PoseEstimation() {
               {
                 num: '02',
                 titulo: 'Envie para a Veltron',
-                desc: 'Mande o vídeo pelo WhatsApp ou pelo formulário abaixo. Nossa equipe recebe, processa o vídeo com o algoritmo de Pose Estimation e extrai todos os dados biomecânicos.',
+                desc: 'Mande o vídeo pelo WhatsApp ou pelo formulário abaixo. Nossa equipe recebe, processa o vídeo com o algoritmo de Biomecânica computacional e extrai todos os dados biomecânicos.',
                 cor: '#4B7BF5',
               },
               {
@@ -157,12 +157,12 @@ export default function PoseEstimation() {
                 <span style={{ color: '#4B7BF5' }}>vai receber.</span>
               </h2>
               <p className="text-white/50 leading-relaxed mb-10" style={{ fontSize: '1.05rem' }}>
-                O laudo de Pose Estimation da Veltron não é só uma lista de números. É uma interpretação do que os dados significam para o seu treino e performance.
+                O laudo de Biomecânica computacional da Veltron não é só uma lista de números. É uma interpretação do que os dados significam para o seu treino e performance.
               </p>
               <div className="flex flex-col gap-6">
                 {[
-                  { titulo: 'Ângulos articulares', desc: 'Medição precisa dos ângulos de joelho, quadril, tornozelo e ombro em cada fase do movimento.' },
-                  { titulo: 'Simetria L/D', desc: 'Comparação entre lado esquerdo e direito — assimetrias são um dos principais preditores de lesão.' },
+                  { titulo: 'Ângulos articulares', desc: 'Medição dos ângulos de joelho, quadril, tornozelo e ombro em cada fase do movimento.' },
+                  { titulo: 'Simetria L/D', desc: 'Comparação entre lado esquerdo e direito — assimetrias são sinais de sobrecarga no movimento, antes de virarem dor ou lesão.' },
                   { titulo: 'Oscilação e alinhamento', desc: 'Quanto seu corpo oscila verticalmente e lateralmente — dado crítico para economia de movimento.' },
                   { titulo: 'Recomendações práticas', desc: 'Não entregamos só dados. Dizemos o que fazer com eles — ajustes de técnica e pontos de atenção.' },
                 ].map((item, i) => (
@@ -222,7 +222,7 @@ export default function PoseEstimation() {
               </h2>
               <div className="flex flex-col gap-10">
                 {[
-                  { titulo: 'Previna lesões antes que aconteçam', desc: 'Assimetrias de movimento são o principal preditor de lesão por sobrecarga. A análise biomecânica identifica esses padrões antes que virem dor.' },
+                  { titulo: 'Sinais de sobrecarga antes de virarem dor', desc: 'Assimetrias de movimento são sinais de sobrecarga no movimento. A análise biomecânica identifica esses padrões antes de virarem dor ou lesão.' },
                   { titulo: 'Melhore performance com dados reais', desc: 'Pequenos ajustes técnicos têm impacto direto em economia de movimento, velocidade e resistência. Sem dados, são só suposições.' },
                   { titulo: 'Acompanhe sua evolução', desc: 'Repita a análise após algumas semanas de treino e veja objetivamente o que mudou. Não com percepção — com métricas reais.' },
                 ].map((item, i) => (

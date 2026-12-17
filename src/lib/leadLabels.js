@@ -3,18 +3,18 @@
 // em vez do valor cru do <option> (ex.: "performance").
 
 export const planoLabels = {
-  essencial: 'Avaliação Essencial — R$350',
-  performance: 'Avaliação Performance — R$690',
-  'cycling-ai': 'Veltron Cycling AI (limiar de lactato + biomecânica + Wingate em sessão separada) — R$840',
+  essencial: 'Avaliação Essencial — R$590',
+  performance: 'Avaliação Performance — R$1.200',
+  'cycling-ai': 'Veltron Cycling AI (limiar de lactato + biomecânica + Wingate em sessão separada) — R$1.450',
   'fitness-11': 'Metabolômica Fitness 11 (saliva) — R$1.450',
   'bioscan-100': 'Metabolômica BioScan 100 (urina) — R$2.250',
-  'perf-bioscan': 'Performance + BioScan 100 — R$2.650',
+  'perf-bioscan': 'Performance + BioScan 100 — R$3.160',
   reavaliacao: 'Reavaliação — 30% de desconto',
-  pro6m: 'Pro 6M Bike · Run · Swim — de R$3.290 por R$2.390 (6x R$398,33)',
-  'pro6m-tri': 'Tri Pro 6M — de R$4.290 por R$3.090 (6x R$515)',
-  'pro6m-bioscan': 'Pro 6M com BioScan 100 — de R$3.690 por R$2.890 (Tri: de R$4.590 por R$3.590)',
-  'pro6m-completo': 'Pro 6M Completo — de R$4.990 por R$3.790 (6x R$631,67)',
-  'pro6m-tri-completo': 'Tri Pro 6M Completo — de R$5.890 por R$4.490 (6x R$748,33)',
+  pro6m: 'Pro 6M Bike · Run · Swim — R$3.290 (6x R$548,33)',
+  'pro6m-tri': 'Tri Pro 6M — R$4.290 (6x R$715)',
+  'pro6m-bioscan': 'Pro 6M com BioScan 100 — R$3.690 (Tri: R$4.590)',
+  'pro6m-completo': 'Pro 6M Completo — R$4.990 (6x R$831,67)',
+  'pro6m-tri-completo': 'Tri Pro 6M Completo — R$5.890 (6x R$981,67)',
   // chaves antigas, para leads que ainda cheguem com elas
   completo: 'Avaliação Completa (antiga)',
   'pro6m-urina': 'Pro 6M com urina (antigo)',

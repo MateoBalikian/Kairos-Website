@@ -127,8 +127,7 @@ export default function Philosophy() {
               </p>
               <div className="flex flex-wrap gap-8">
                 {[
-                  { val: '99.5%', desc: 'Precisão do modelo preditivo' },
-                  { val: 'RMN', desc: 'Metabólitos analisados por espectroscopia' },
+                  { val: 'LC-MS/MS', desc: 'Metabólitos analisados por espectrometria de massas na GENIKA Multiômicas' },
                   { val: 'IA', desc: 'Rastreamento frame a frame' },
                 ].map((s) => (
                   <div key={s.val}>

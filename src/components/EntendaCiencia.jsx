@@ -15,14 +15,14 @@ const EXEMPLOS_BIO = {
 
 const termos = (esporte) => [
   {
-    nome: 'Biomecânica',
-    sub: 'Pose Estimation',
+    nome: 'Biomecânica computacional',
+    sub: null,
     trad: 'uma câmera comum que vira laboratório de movimento',
     texto: `A IA marca suas articulações quadro a quadro no vídeo — sem sensor nenhum no corpo — e mede ângulos, simetria e técnica. Mostra o que o olho não pega: ${EXEMPLOS_BIO[esporte] || EXEMPLOS_BIO.geral}.`,
     link: '/pose-estimation',
   },
   {
-    nome: 'Limiar de Lactato',
+    nome: 'Fisiologia · limiar de lactato',
     sub: null,
     trad: 'o ponto em que o esforço vira ladeira',
     texto: 'Seu corpo sempre produz lactato. Em ritmo leve, ele é reaproveitado na mesma velocidade que aparece — dá pra segurar por horas. Passando de um certo ponto, ele acumula rápido e o cansaço dispara. Esse ponto é o seu limiar: saber onde ele está define o ritmo certo de treino e de prova.',
@@ -30,16 +30,16 @@ const termos = (esporte) => [
   },
   {
     nome: 'Metabolômica',
-    sub: 'o Mapa Fisiometabólico',
+    sub: null,
     trad: 'o raio-x do seu motor por dentro',
-    texto: 'A leitura de centenas de moléculas da sua saliva ou urina — as que o corpo usa pra gerar energia, se recuperar e se defender. O resultado é o seu Mapa Fisiometabólico: aponta overtraining, inflamação e carências semanas antes de você sentir, coisas que o exame de sangue comum não mostra.',
+    texto: 'A leitura de 11 metabólitos na saliva (Fitness 11) ou 100 na urina (BioScan 100), lidos em cinco domínios com nota de 0 a 10. São metabólitos de recuperação, inflamação e estresse oxidativo que ajudam a ajustar a carga (Salgueiro et al., Metabolomics, 2025).',
     link: '/metabolomica',
   },
   {
     nome: 'Veltron Engine AI',
     sub: null,
-    trad: 'onde os três viram um diagnóstico só',
-    texto: 'Biomecânica, lactato e metabolômica analisados juntos por inteligência artificial. Em vez de três exames soltos, um retrato único: onde a sua técnica, o seu motor e a sua recuperação se encontram — e o que fazer com isso.',
+    trad: 'onde as três leituras se encontram',
+    texto: 'Só há convergência quando o painel metabolômico é contratado junto com a Fisiologia · limiar de lactato e a Biomecânica computacional (Performance + Fitness 11, Performance + BioScan 100, os dois painéis ou o Pro 6M). Aí o laudo junta as três leituras em zonas de treino reais, nutrição de precisão, ajustes de posição e técnica, e recuperação e carga. Sem o painel, cada leitura vem separada.',
     link: null,
   },
 ]

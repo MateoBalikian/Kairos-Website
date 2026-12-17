@@ -13,7 +13,7 @@ const irParaAgendar = (e) => {
 
 const AVULSAS = [
   {
-    selo: 'Essencial', preco: 'R$350', titulo: 'Avaliação Essencial',
+    selo: 'Essencial', preco: 'R$590', titulo: 'Avaliação Essencial',
     frase: 'a sua técnica analisada no vídeo',
     texto: 'Vídeo da sua técnica analisado por IA + laudo com os pontos de ajuste.',
     foco: 'Foco: técnica e ajustes essenciais.',
@@ -22,7 +22,7 @@ const AVULSAS = [
     botao: 'QUERO MINHA AVALIAÇÃO',
   },
   {
-    selo: 'Performance', destaque: 'Melhor custo-benefício', preco: 'R$690', titulo: 'Avaliação Performance',
+    selo: 'Performance', destaque: 'Melhor custo-benefício', preco: 'R$1.200', titulo: 'Avaliação Performance',
     frase: 'técnica no vídeo + curva de lactato no sangue',
     texto: 'Análise biomecânica completa por IA + curva de lactato com vários pontos + relatório com zonas e recomendações.',
     foco: 'Foco: otimização real de treinos.',
@@ -31,7 +31,7 @@ const AVULSAS = [
     botao: 'QUERO MINHA AVALIAÇÃO',
   },
   {
-    selo: 'Só ciclismo', preco: 'R$840', titulo: 'Veltron Cycling AI', soCiclismo: true,
+    selo: 'Só ciclismo', preco: 'R$1.450', titulo: 'Veltron Cycling AI', soCiclismo: true,
     frase: 'a Performance + Wingate, em sessão separada',
     texto: 'Tudo da Avaliação Performance, mais o teste de Wingate de potência máxima, feito em outra sessão.',
     foco: 'Foco: retrato completo do seu desempenho no pedal.',
@@ -43,7 +43,7 @@ const AVULSAS = [
     selo: 'Metabolômica', preco: 'R$1.450', titulo: 'Metabolômica Fitness 11',
     frase: 'painel de saliva com 11 metabólitos',
     texto: 'Leitura de 11 metabólitos da sua saliva ligados a energia, recuperação e adaptação ao treino.',
-    foco: 'Foco: como o seu corpo responde ao treino.',
+    foco: 'Foco: como o seu corpo responde ao treino. Sem convergência.',
     itens: ['Coleta de saliva', '11 metabólitos', 'Relatório com a leitura dos metabólitos', 'Orientações de treino e recuperação'],
     ideal: 'Ideal para acompanhar recuperação e carga de treino.',
     botao: 'QUERO A METABOLÔMICA',
@@ -52,7 +52,7 @@ const AVULSAS = [
     selo: 'Metabolômica', preco: 'R$2.250', titulo: 'Metabolômica BioScan 100',
     frase: 'painel de urina com 100 metabólitos',
     texto: 'Leitura de 100 metabólitos da sua urina: energia, recuperação e adaptação ao treino em detalhe.',
-    foco: 'Foco: leitura metabólica ampla.',
+    foco: 'Foco: leitura metabólica ampla. Sem convergência.',
     itens: ['Coleta de urina', '100 metabólitos', 'Relatório com a leitura dos metabólitos', 'Orientações de treino e recuperação'],
     ideal: 'Ideal para quem quer a leitura metabólica mais ampla.',
     botao: 'QUERO A METABOLÔMICA',
@@ -61,7 +61,7 @@ const AVULSAS = [
     selo: 'Reavaliação', preco: '−30%', titulo: 'Reavaliação',
     frase: 'a mesma avaliação, semanas depois, pra medir o que evoluiu',
     texto: 'Refazemos a mesma avaliação depois de um ciclo de treino e comparamos com a anterior, com 30% de desconto sobre a avaliação.',
-    foco: 'Exemplo: Reavaliação Performance por R$483.',
+    foco: 'Exemplo: Reavaliação Performance por R$840.',
     itens: ['Repetição completa do protocolo', 'Comparativo com a avaliação anterior', 'Evolução das métricas', 'Ajuste de zonas e prescrição'],
     ideal: 'Para quem já fez uma avaliação Veltron (6 a 12 semanas depois).',
     botao: 'QUERO MINHA REAVALIAÇÃO',
@@ -69,20 +69,20 @@ const AVULSAS = [
 ]
 
 const PRO6M = [
-  { plano: 'Bike · Run · Swim Pro 6M (Fitness 11)', de: 'R$3.290', por: 'R$2.390', parcela: '6x R$398,33', desconto: '27%' },
-  { plano: 'Tri Pro 6M (Fitness 11)', de: 'R$4.290', por: 'R$3.090', parcela: '6x R$515', desconto: '28%' },
-  { plano: 'Pro 6M com BioScan 100 no lugar do Fitness 11', de: 'R$3.690 (Tri: R$4.590)', por: 'R$2.890 (Tri: R$3.590)', parcela: '6x R$481,67 (Tri: 6x R$598,33)', desconto: '22%' },
-  { plano: 'Pro 6M Completo (Fitness 11 + BioScan 100)', de: 'R$4.990', por: 'R$3.790', parcela: '6x R$631,67', desconto: '24%' },
-  { plano: 'Tri Pro 6M Completo', de: 'R$5.890', por: 'R$4.490', parcela: '6x R$748,33', desconto: '24%' },
+  { plano: 'Bike · Run · Swim Pro 6M (Fitness 11)', preco: 'R$3.290', parcela: '6x R$548,33' },
+  { plano: 'Tri Pro 6M (Fitness 11)', preco: 'R$4.290', parcela: '6x R$715' },
+  { plano: 'Pro 6M com BioScan 100 no lugar do Fitness 11', preco: 'R$3.690 (Tri: R$4.590)', parcela: '6x R$615 (Tri: 6x R$765)' },
+  { plano: 'Pro 6M Completo (Fitness 11 + BioScan 100)', preco: 'R$4.990', parcela: '6x R$831,67' },
+  { plano: 'Tri Pro 6M Completo', preco: 'R$5.890', parcela: '6x R$981,67' },
 ]
 
 const GRUPO = [
-  ['Bike · Run · Swim Pro 6M', 'R$2.390', 'R$2.151', 'R$2.031,50', 'R$1.912'],
-  ['Tri Pro 6M', 'R$3.090', 'R$2.781', 'R$2.626,50', 'R$2.472'],
-  ['Pro 6M com BioScan 100', 'R$2.890', 'R$2.601', 'R$2.456,50', 'R$2.312'],
-  ['Tri Pro 6M com BioScan 100', 'R$3.590', 'R$3.231', 'R$3.051,50', 'R$2.872'],
-  ['Pro 6M Completo', 'R$3.790', 'R$3.411', 'R$3.221,50', 'R$3.032'],
-  ['Tri Pro 6M Completo', 'R$4.490', 'R$4.041', 'R$3.816,50', 'R$3.592'],
+  ['Bike · Run · Swim Pro 6M', 'R$3.290', 'R$2.961', 'R$2.796,50', 'R$2.632'],
+  ['Tri Pro 6M', 'R$4.290', 'R$3.861', 'R$3.646,50', 'R$3.432'],
+  ['Pro 6M com BioScan 100', 'R$3.690', 'R$3.321', 'R$3.136,50', 'R$2.952'],
+  ['Tri Pro 6M com BioScan 100', 'R$4.590', 'R$4.131', 'R$3.901,50', 'R$3.672'],
+  ['Pro 6M Completo', 'R$4.990', 'R$4.491', 'R$4.241,50', 'R$3.992'],
+  ['Tri Pro 6M Completo', 'R$5.890', 'R$5.301', 'R$5.006,50', 'R$4.712'],
 ]
 
 const Check = ({ forte }) => (
@@ -181,7 +181,7 @@ export default function Precos({ ciclismo = false }) {
                 <h3 className="font-sans font-bold text-white" style={{ fontSize: '1.4rem' }}>Performance + BioScan 100</h3>
                 <p className="italic mt-2" style={{ color: '#7BA7E8', fontSize: '0.9rem' }}>o retrato completo: do seu movimento à sua célula</p>
               </div>
-              <p className="font-sans font-bold text-white whitespace-nowrap" style={{ fontSize: '2.2rem', lineHeight: 1 }}>R$2.650</p>
+              <p className="font-sans font-bold text-white whitespace-nowrap" style={{ fontSize: '2.2rem', lineHeight: 1 }}>R$3.160</p>
             </div>
             <p className="text-white/60 leading-relaxed mb-8" style={{ fontSize: '0.95rem', maxWidth: 700 }}>
               A Avaliação Performance junto com o painel de urina BioScan 100: biomecânica, lactato e metabolômica num retrato só do seu corpo, pra achar o que segura o seu rendimento.
@@ -207,7 +207,7 @@ export default function Precos({ ciclismo = false }) {
             </a>
           </div>
 
-          {/* Veltron Pro 6M — promoção */}
+          {/* Veltron Pro 6M */}
           <div className="rounded-3xl p-6 lg:p-10 relative overflow-hidden"
             style={{ background: '#111111', border: '1px solid rgba(75,123,245,0.4)', boxShadow: '0 0 50px rgba(75,123,245,0.1)' }}>
             <div className="absolute top-0 left-0 right-0" style={{ height: '3px', background: 'linear-gradient(90deg, transparent, #4B7BF5, transparent)' }} />
@@ -215,35 +215,31 @@ export default function Precos({ ciclismo = false }) {
               <div>
                 <span className="font-sans text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full inline-block mb-4"
                   style={{ background: '#4B7BF5', color: 'white' }}>
-                  Promoção · Pro 6M
+                  Pro 6M
                 </span>
                 <h3 className="font-sans font-bold text-white" style={{ fontSize: '1.4rem' }}>Veltron Pro 6M</h3>
                 <p className="italic mt-2" style={{ color: '#7BA7E8', fontSize: '0.9rem' }}>6 meses de acompanhamento: avaliação inicial completa + 3 reavaliações</p>
               </div>
               <div className="lg:text-right">
-                <p className="text-white/40 text-sm line-through">R$3.290</p>
-                <p className="font-sans font-bold text-white whitespace-nowrap" style={{ fontSize: '2.2rem', lineHeight: 1.1 }}>R$2.390</p>
-                <p className="text-white/60 text-sm mt-1">ou 6x de R$398,33 sem juros</p>
+                <p className="font-sans font-bold text-white whitespace-nowrap" style={{ fontSize: '2.2rem', lineHeight: 1.1 }}>R$3.290</p>
+                <p className="text-white/60 text-sm mt-1">ou 6x de R$548,33 sem juros</p>
               </div>
             </div>
             <p className="text-white/70 text-sm mb-8">
-              Completo (Fitness 11 + BioScan 100): <span className="text-white/40 line-through">R$4.990</span>{' '}
-              por <span className="text-white font-semibold">R$3.790</span>
+              Completo (Fitness 11 + BioScan 100): <span className="text-white font-semibold">R$4.990</span>
             </p>
 
             <div className="overflow-x-auto rounded-2xl mb-8" style={{ border: '1px solid rgba(255,255,255,0.08)' }}>
               <table className="w-full" style={{ borderCollapse: 'collapse' }}>
                 <thead style={{ background: 'rgba(255,255,255,0.04)' }}>
-                  <tr><th className={th}>Plano</th><th className={th}>De</th><th className={th}>Por</th><th className={th}>6x sem juros</th><th className={th}>Desconto</th></tr>
+                  <tr><th className={th}>Plano</th><th className={th}>Preço</th><th className={th}>6x sem juros</th></tr>
                 </thead>
                 <tbody>
                   {PRO6M.map((l) => (
                     <tr key={l.plano} style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
                       <td className={`${td} text-white/80`}>{l.plano}</td>
-                      <td className={`${td} text-white/40 line-through`}>{l.de}</td>
-                      <td className={`${td} text-white font-semibold`}>{l.por}</td>
+                      <td className={`${td} text-white font-semibold`}>{l.preco}</td>
                       <td className={`${td} text-white/60`}>{l.parcela}</td>
-                      <td className={`${td}`} style={{ color: '#7BA7E8' }}>{l.desconto}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -263,7 +259,7 @@ export default function Precos({ ciclismo = false }) {
           <div className="mt-12">
             <span className="font-sans text-xs text-white/40 uppercase tracking-widest">Treine em grupo</span>
             <h3 className="font-sans font-bold text-white mt-3 mb-2" style={{ fontSize: '1.4rem' }}>Quanto maior o grupo, menor o valor por atleta.</h3>
-            <p className="text-white/50 text-sm mb-6">Descontos sobre o preço promocional do Pro 6M, por atleta.</p>
+            <p className="text-white/50 text-sm mb-6">Descontos sobre o preço do Pro 6M, por atleta.</p>
             <div className="overflow-x-auto rounded-2xl" style={{ border: '1px solid rgba(255,255,255,0.08)' }}>
               <table className="w-full" style={{ borderCollapse: 'collapse' }}>
                 <thead style={{ background: 'rgba(255,255,255,0.04)' }}>
