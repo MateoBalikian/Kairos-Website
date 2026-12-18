@@ -3,6 +3,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import VideosBiomecanica from '../components/VideosBiomecanica'
 import FormasDeVideo from '../components/FormasDeVideo'
 import { mediaUrl, supabase } from '../lib/supabase'
 import { buildLeadMessage } from '../lib/leadLabels'
@@ -219,9 +220,7 @@ export default function PoseEstimation() {
             Você treina pela sensação.<br />
             <span className="font-bold" style={{ color: '#4B7BF5' }}>A câmera mostra o movimento.</span>
           </h2>
-          <div className="rounded-3xl overflow-hidden max-w-[800px] mx-auto" style={{ border: '1px solid rgba(255,255,255,0.07)', aspectRatio: '4/3' }}>
-            <video autoPlay muted loop playsInline className="w-full h-full object-cover" src={mediaUrl('skeleton.mp4')} />
-          </div>
+          <VideosBiomecanica />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 mt-14 mb-16 lg:mb-24">
             {[
               { titulo: 'Sinais de sobrecarga no movimento', desc: 'Assimetrias de movimento são sinais de sobrecarga no movimento. A análise biomecânica identifica esses padrões, para você corrigir a tempo.' },
