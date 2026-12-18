@@ -56,7 +56,7 @@ const diferenciais = [
   {
     tag: 'Biomecânica',
     titulo: 'O jeito que seu corpo se move',
-    desc: 'Visão computacional transforma um vídeo comum num laboratório de movimento: lemos cada quadro, sem sensor no corpo. Sinais de sobrecarga no movimento, que se escondem no cansaço, ficam claros — antes de virarem dor ou lesão.',
+    desc: 'Visão computacional transforma um vídeo comum num laboratório de movimento: lemos cada quadro, sem sensor no corpo. Sinais de sobrecarga no movimento, que se escondem no cansaço, ficam claros, para você corrigir a tempo.',
     cor: '#4B7BF5',
     cta: 'Veja a biomecânica',
     link: '/pose-estimation',
@@ -72,7 +72,7 @@ const diferenciais = [
   {
     tag: 'Veltron Engine AI',
     titulo: 'Onde os 3 viram 1',
-    desc: 'Quando o painel de metabolômica é contratado junto com a Fisiologia · limiar de lactato e a Biomecânica computacional, a nossa IA converge as três leituras num laudo só. Sem o painel, cada leitura vem separada.',
+    desc: 'A nossa IA cruza a Biomecânica computacional com a Fisiologia · limiar de lactato num laudo só. Com o painel de metabolômica, entra a terceira leitura, e o laudo converge as três.',
     cor: '#4B7BF5',
     cta: 'Conheça a tecnologia',
     link: '#contato',
@@ -111,7 +111,7 @@ function FaqSection() {
     },
     {
       q: 'A Veltron atende apenas atletas de Maceió?',
-      a: 'As avaliações são presenciais, feitas nos nossos polos em Maceió. Temos pontos em regiões diferentes da cidade e indicamos o mais perto de você — em alguns casos, conseguimos avaliar até no seu local de treino.',
+      a: 'Não. Você agenda pelo formulário ou WhatsApp, e a nossa equipe combina com você o local e o formato do teste.',
     },
   ]
 
@@ -223,7 +223,7 @@ export default function Home() {
 
           <p className="hi mt-4 text-white/65 leading-relaxed"
             style={{ fontSize: 'clamp(0.9rem, 1.5vw, 1.1rem)', maxWidth: 500 }}>
-            A Veltron mede no seu corpo o que o relógio não vê: o ritmo certo pra treinar, onde você perde tempo e os sinais de sobrecarga no movimento, antes de virarem dor ou lesão. Ciência no lugar da estimativa.
+            A Veltron mede no seu corpo o que o relógio não vê: o ritmo certo pra treinar, onde você perde tempo e os sinais de sobrecarga no movimento, para você corrigir a tempo. Ciência no lugar da estimativa.
           </p>
 
           <div className="hi flex flex-wrap gap-2 mt-5">
@@ -321,6 +321,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ─── ATLETAS VELTRON (botão + cards) ─── */}
 
       {/* ─── DIFERENCIAL — seção de alto contraste ─── */}
       <section ref={difRef} id="diferenciais" style={{ background: '#ffffff' }}>
@@ -489,11 +491,11 @@ export default function Home() {
                 <span className="font-bold" style={{ color: '#4B7BF5' }}>onde os 3 se tornam 1.</span>
               </h2>
               <p className="text-white/50 text-base leading-relaxed mb-8">
-                A convergência acontece quando o painel de metabolômica é contratado junto com a Fisiologia · limiar de lactato e a Biomecânica computacional (Performance + Fitness 11, Performance + BioScan 100, os dois painéis ou o Pro 6M). Aí o laudo junta as três leituras em zonas de treino reais, ajustes de posição e técnica, e recuperação e carga. Sem o painel, cada leitura vem separada.
+                A convergência acontece em dois níveis. Com biomecânica e limiar de lactato, o laudo junta zonas de treino reais e ajustes de posição e técnica. Com o painel de metabolômica, junta também recuperação e carga.
               </p>
               <div className="flex flex-col gap-4">
                 {[
-                  { titulo: 'Converge os 3 pilares', desc: 'Biomecânica computacional + Fisiologia · limiar de lactato + Metabolômica lidas em conjunto, quando o painel entra no pacote.' },
+                  { titulo: 'Converge os 3 pilares', desc: 'Biomecânica computacional + Fisiologia · limiar de lactato + Metabolômica lidas em conjunto: com o painel, as três leituras; sem ele, biomecânica e lactato.' },
                   { titulo: 'Interpreta padrões', desc: 'Identifica correlações invisíveis à análise humana isolada de cada dado.' },
                   { titulo: 'Gera o diagnóstico', desc: 'Aponta o ponto de ruptura técnica — onde a eficiência despenca — e o que fazer para mudar isso.' },
                 ].map((item, i) => (
@@ -545,7 +547,7 @@ export default function Home() {
                 </svg>
                 <div className="flex-1 h-px" style={{ background: 'rgba(75,123,245,0.3)' }} />
               </div>
-              <div className="rounded-2xl px-5 py-5 flex items-center gap-4" style={{ background: '#4B7BF5' }}>
+              <div className="rounded-2xl px-5 py-5 flex flex-wrap sm:flex-nowrap items-center gap-4" style={{ background: '#4B7BF5' }}>
                 <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0"
                   style={{ background: 'rgba(255,255,255,0.2)' }}>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round">
@@ -557,9 +559,9 @@ export default function Home() {
                   <p className="text-xs text-white/70 mb-0.5">Inteligência Artificial</p>
                   <p className="font-bold text-white text-base">Veltron Engine AI</p>
                 </div>
-                <div className="ml-auto">
-                  <p className="text-xs text-white/60 text-right">Convergência</p>
-                  <p className="text-sm font-bold text-white text-right">com o painel</p>
+                <div className="w-full sm:w-auto sm:ml-auto">
+                  <p className="text-xs text-white/60 sm:text-right">Convergência</p>
+                  <p className="text-sm font-bold text-white sm:text-right">com o painel, as três leituras;<br />sem ele, biomecânica e lactato</p>
                 </div>
               </div>
             </div>

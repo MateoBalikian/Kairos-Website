@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react'
+import FormasDeVideo from './FormasDeVideo'
 
 // Preços do site — Tabela Consolidada Veltron v1.6 (09/12/2026), com a revisão de 10/12/2026 (Tri = versão de uma
 // modalidade + R$ 700; Veltron Cycling AI só no ciclismo). Mesmo bloco nas páginas Corrida, Natação e Ciclismo:
@@ -154,6 +155,13 @@ export default function Precos({ ciclismo = false }) {
             Opção à parte · lactato mínimo: substitui o protocolo de limiar de lactato para atletas que não podem ficar 48 h sem
             treinar antes da avaliação. Vale para todas as modalidades. Consulte o valor.
           </p>
+        </div>
+      </section>
+
+      {/* ─── FORMAS DE GRAVAR O VÍDEO ─── */}
+      <section className="px-5 md:px-6" style={{ background: '#0A0A0A' }}>
+        <div className="max-w-[1200px] mx-auto">
+          <FormasDeVideo />
         </div>
       </section>
 

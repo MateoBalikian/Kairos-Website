@@ -3,6 +3,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import FormasDeVideo from '../components/FormasDeVideo'
 import { mediaUrl, supabase } from '../lib/supabase'
 import { buildLeadMessage } from '../lib/leadLabels'
 import { ArrowRight } from 'lucide-react'
@@ -162,7 +163,7 @@ export default function PoseEstimation() {
               <div className="flex flex-col gap-6">
                 {[
                   { titulo: 'Ângulos articulares', desc: 'Medição dos ângulos de joelho, quadril, tornozelo e ombro em cada fase do movimento.' },
-                  { titulo: 'Simetria L/D', desc: 'Comparação entre lado esquerdo e direito — assimetrias são sinais de sobrecarga no movimento, antes de virarem dor ou lesão.' },
+                  { titulo: 'Simetria L/D', desc: 'Comparação entre lado esquerdo e direito — assimetrias são sinais de sobrecarga no movimento, para você corrigir a tempo.' },
                   { titulo: 'Oscilação e alinhamento', desc: 'Quanto seu corpo oscila verticalmente e lateralmente — dado crítico para economia de movimento.' },
                   { titulo: 'Recomendações práticas', desc: 'Não entregamos só dados. Dizemos o que fazer com eles — ajustes de técnica e pontos de atenção.' },
                 ].map((item, i) => (
@@ -213,30 +214,27 @@ export default function PoseEstimation() {
       {/* ─── POR QUE ISSO IMPORTA ─── */}
       <section className="py-16 lg:py-24 xl:py-32 px-6" style={{ background: '#0A0A0A' }}>
         <div className="max-w-[1200px] mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-            <div>
-              <span className="font-sans text-xs text-white/30 uppercase tracking-widest">Por que importa</span>
-              <h2 className="font-sans font-light text-2xl md:text-3xl lg:text-4xl text-white tracking-tight mt-3 mb-8">
-                Você treina pela sensação.<br />
-                <span className="font-bold" style={{ color: '#4B7BF5' }}>A câmera não mente.</span>
-              </h2>
-              <div className="flex flex-col gap-10">
-                {[
-                  { titulo: 'Sinais de sobrecarga antes de virarem dor', desc: 'Assimetrias de movimento são sinais de sobrecarga no movimento. A análise biomecânica identifica esses padrões antes de virarem dor ou lesão.' },
-                  { titulo: 'Melhore performance com dados reais', desc: 'Pequenos ajustes técnicos têm impacto direto em economia de movimento, velocidade e resistência. Sem dados, são só suposições.' },
-                  { titulo: 'Acompanhe sua evolução', desc: 'Repita a análise após algumas semanas de treino e veja objetivamente o que mudou. Não com percepção — com métricas reais.' },
-                ].map((item, i) => (
-                  <div key={i}>
-                    <h3 className="font-sans font-bold text-white mb-2" style={{ fontSize: '1.1rem' }}>{item.titulo}</h3>
-                    <p className="text-white/50 leading-relaxed text-sm">{item.desc}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="rounded-3xl overflow-hidden" style={{ border: '1px solid rgba(255,255,255,0.07)', aspectRatio: '4/3' }}>
-              <video autoPlay muted loop playsInline className="w-full h-full object-cover" src={mediaUrl('skeleton.mp4')} />
-            </div>
+          <span className="font-sans text-xs text-white/30 uppercase tracking-widest">Por que importa</span>
+          <h2 className="font-sans font-light text-2xl md:text-3xl lg:text-4xl text-white tracking-tight mt-3 mb-8">
+            Você treina pela sensação.<br />
+            <span className="font-bold" style={{ color: '#4B7BF5' }}>A câmera mostra o movimento.</span>
+          </h2>
+          <div className="rounded-3xl overflow-hidden max-w-[800px] mx-auto" style={{ border: '1px solid rgba(255,255,255,0.07)', aspectRatio: '4/3' }}>
+            <video autoPlay muted loop playsInline className="w-full h-full object-cover" src={mediaUrl('skeleton.mp4')} />
           </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 mt-14 mb-16 lg:mb-24">
+            {[
+              { titulo: 'Sinais de sobrecarga no movimento', desc: 'Assimetrias de movimento são sinais de sobrecarga no movimento. A análise biomecânica identifica esses padrões, para você corrigir a tempo.' },
+              { titulo: 'Melhore performance com dados reais', desc: 'Pequenos ajustes técnicos têm impacto direto em economia de movimento, velocidade e resistência. Sem dados, são só suposições.' },
+              { titulo: 'Acompanhe sua evolução', desc: 'Repita a análise após algumas semanas de treino e veja objetivamente o que mudou. Não com percepção — com métricas reais.' },
+            ].map((item, i) => (
+              <div key={i}>
+                <h3 className="font-sans font-bold text-white mb-2" style={{ fontSize: '1.1rem' }}>{item.titulo}</h3>
+                <p className="text-white/50 leading-relaxed text-sm">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+          <FormasDeVideo />
         </div>
       </section>
 

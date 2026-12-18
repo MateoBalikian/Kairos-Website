@@ -81,7 +81,7 @@ const avaliacoes = [
     oQueRevela: [
       'Oscilação vertical excessiva que desperdiça energia elástica',
       'Ataque de calcanhar como escolha técnica ou consequência da fadiga',
-      'Assimetria entre perna direita e esquerda: sinais de sobrecarga no movimento, antes de virarem dor ou lesão',
+      'Assimetria entre perna direita e esquerda: sinais de sobrecarga no movimento, para você corrigir a tempo',
       'Degradação biomecânica acima da velocidade de limiar',
     ],
     comoFazemos: 'Upload de vídeo em esteira ou outdoor. O algoritmo Veltron rastreia 33 pontos do corpo frame a frame, com base em vídeo de baixo custo validado (Sousa et al., Sports Biomechanics, 2025), e gera relatório com índices de eficiência e alertas técnicos.',
@@ -435,11 +435,11 @@ export default function Corrida() {
                 <span className="font-bold" style={{ color: '#4B7BF5' }}>onde os 3 se tornam 1.</span>
               </h2>
               <p className="text-white/50 text-base leading-relaxed mb-8">
-                A convergência acontece quando o painel de metabolômica é contratado junto com a Fisiologia · limiar de lactato e a Biomecânica computacional (Performance + Fitness 11, Performance + BioScan 100, os dois painéis ou o Pro 6M). Aí o laudo junta as três leituras em zonas de treino reais, ajustes de posição e técnica, e recuperação e carga. Sem o painel, cada leitura vem separada.
+                A convergência acontece em dois níveis. Com biomecânica e limiar de lactato, o laudo junta zonas de treino reais e ajustes de posição e técnica. Com o painel de metabolômica, junta também recuperação e carga.
               </p>
               <div className="flex flex-col gap-4">
                 {[
-                  { titulo: 'Converge os 3 pilares', desc: 'Biomecânica computacional + Fisiologia · limiar de lactato + Metabolômica lidas em conjunto, quando o painel entra no pacote.' },
+                  { titulo: 'Converge os 3 pilares', desc: 'Biomecânica computacional + Fisiologia · limiar de lactato + Metabolômica lidas em conjunto: com o painel, as três leituras; sem ele, biomecânica e lactato.' },
                   { titulo: 'Interpreta padrões', desc: 'Identifica em qual velocidade o colapso técnico e o aumento de lactato se encontram.' },
                   { titulo: 'Gera o diagnóstico', desc: 'Aponta o ponto exato onde sua economia de corrida colapsa — e o que fazer para mudar isso.' },
                 ].map((item, i) => (
@@ -491,7 +491,7 @@ export default function Corrida() {
                 </svg>
                 <div className="flex-1 h-px" style={{ background: 'rgba(75,123,245,0.3)' }} />
               </div>
-              <div className="rounded-2xl px-5 py-5 flex items-center gap-4" style={{ background: '#4B7BF5' }}>
+              <div className="rounded-2xl px-5 py-5 flex flex-wrap sm:flex-nowrap items-center gap-4" style={{ background: '#4B7BF5' }}>
                 <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0"
                   style={{ background: 'rgba(255,255,255,0.2)' }}>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round">
@@ -503,9 +503,9 @@ export default function Corrida() {
                   <p className="text-xs text-white/70 mb-0.5">Inteligência Artificial</p>
                   <p className="font-bold text-white text-base">Veltron Engine AI</p>
                 </div>
-                <div className="ml-auto">
-                  <p className="text-xs text-white/60 text-right">Convergência</p>
-                  <p className="text-sm font-bold text-white text-right">com o painel</p>
+                <div className="w-full sm:w-auto sm:ml-auto">
+                  <p className="text-xs text-white/60 sm:text-right">Convergência</p>
+                  <p className="text-sm font-bold text-white sm:text-right">com o painel, as três leituras;<br />sem ele, biomecânica e lactato</p>
                 </div>
               </div>
             </div>

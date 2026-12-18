@@ -39,7 +39,7 @@ const termos = (esporte) => [
     nome: 'Veltron Engine AI',
     sub: null,
     trad: 'onde as três leituras se encontram',
-    texto: 'Só há convergência quando o painel metabolômico é contratado junto com a Fisiologia · limiar de lactato e a Biomecânica computacional (Performance + Fitness 11, Performance + BioScan 100, os dois painéis ou o Pro 6M). Aí o laudo junta as três leituras em zonas de treino reais, nutrição de precisão, ajustes de posição e técnica, e recuperação e carga. Sem o painel, cada leitura vem separada.',
+    texto: 'O laudo cruza biomecânica e lactato: zonas de treino reais e ajustes de posição e técnica. Com o painel de metabolômica (Fitness 11, BioScan 100 ou os dois), entra também a leitura molecular, com recuperação, carga e nutrição de precisão.',
     link: null,
   },
 ]

@@ -3,6 +3,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import TresCamadas from '../components/TresCamadas'
 import { supabase } from '../lib/supabase'
 import { buildLeadMessage } from '../lib/leadLabels'
 import { ArrowRight } from 'lucide-react'
@@ -277,10 +278,9 @@ export default function Metabolomica() {
           <p className="text-white/60 leading-relaxed mx-auto mb-10" style={{ fontSize: '1.05rem', maxWidth: 720 }}>
             O laboratório entrega o resultado analítico. A Veltron entrega a leitura esportiva e a página que nenhum laboratório escreve: a do painel cruzado com a sua curva de lactato e com o seu gesto filmado quadro a quadro.
           </p>
-          <div style={{ border: '1px solid rgba(255,255,255,0.07)', borderRadius: '24px', overflow: 'hidden' }}>
-            <img src="/metabolomica/tres-camadas.png" alt="Curva de lactato, metabolômica e gesto filmado convergindo num laudo só"
-              style={{ width: '100%', height: 'auto', display: 'block' }} />
-          </div>
+        </div>
+        <div className="max-w-[1200px] mx-auto">
+          <TresCamadas />
         </div>
       </section>
 

@@ -10,7 +10,7 @@ export default function SegurancaTreino() {
       </h3>
       <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-8 items-center">
         <p className="text-white/55 text-sm leading-relaxed">
-          A intensidade é o que mais determina o grau de adaptação ao treino, mas também o que mais aumenta o risco.
+          A intensidade é um dos fatores que mais determinam o grau de adaptação ao treino, mas também o que mais aumenta o risco.
           Treinar acima do limiar aumenta a produção de radicais livres e a peroxidação lipídica, o que pode prejudicar
           a função mitocondrial e derrubar o desempenho: o caminho do overtraining. Zonas medidas no próprio atleta dosam
           a intensidade, e a reavaliação ajusta as zonas quando a curva se desloca.
