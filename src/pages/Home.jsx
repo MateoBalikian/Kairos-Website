@@ -9,6 +9,7 @@ import Waitlist from '../components/Waitlist'
 import Footer from '../components/Footer'
 import LaudoExemplo from '../components/LaudoExemplo'
 import EntendaCiencia from '../components/EntendaCiencia'
+import BaseCientifica from '../components/BaseCientifica'
 import { mediaUrl } from '../lib/supabase'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -18,7 +19,7 @@ const modalidades = [
     slug: 'corrida',
     label: 'Corrida',
     tag: 'Sport Tech',
-    desc: 'Pose estimation + Limiar do lactato + metabolômica para corredores de rua e atletas de pista.',
+    desc: 'Biomecânica computacional + Fisiologia · limiar de lactato + Metabolômica para corredores de rua e atletas de pista.',
     img: mediaUrl('herocorrida.mp4'),
     isVideo: true,
     color: '#22d3ee',
@@ -27,7 +28,7 @@ const modalidades = [
     slug: 'ciclismo',
     label: 'Ciclismo',
     tag: 'Sport Tech',
-    desc: 'Bike fit biomecânico + limiar de lactato + perfil metabólico completo.',
+    desc: 'Bike fit biomecânico + Fisiologia · limiar de lactato + Metabolômica.',
     img: mediaUrl('henrique.mp4'),
     isVideo: true,
     color: '#7BA7E8',
@@ -36,7 +37,7 @@ const modalidades = [
     slug: 'natacao',
     label: 'Natação',
     tag: 'Sport Tech',
-    desc: 'Análise de braçada por pose estimation + metabolômica.',
+    desc: 'Análise de braçada por Biomecânica computacional + Metabolômica.',
     img: mediaUrl('nado_web.mp4'),
     isVideo: true,
     color: '#4B7BF5',
@@ -47,7 +48,7 @@ const diferenciais = [
   {
     tag: 'Limiar de Lactato',
     titulo: 'O ponto de ruptura técnica',
-    desc: 'O ritmo exato em que sua eficiência despenca e o corpo começa a trabalhar contra você. Medimos no seu sangue, estágio a estágio — não estimamos por fórmula. É o que define as suas zonas de treino ideais (moderada, pesada e severa) e te protege do overtraining.',
+    desc: 'O ritmo exato em que sua eficiência despenca e o corpo começa a trabalhar contra você. Medimos no seu sangue, estágio a estágio — não estimamos por fórmula. É o que define as suas cinco zonas de treino, Z1 a Z5, com limites tirados do LL1 e do LL2 medidos em você.',
     cor: '#4B7BF5',
     cta: 'Entenda a fisiologia',
     link: '/limiar-de-lactato',
@@ -55,7 +56,7 @@ const diferenciais = [
   {
     tag: 'Biomecânica',
     titulo: 'O jeito que seu corpo se move',
-    desc: 'Visão computacional transforma um vídeo comum num laboratório de movimento: lemos cada quadro, sem sensor no corpo. Assimetrias que se escondem no cansaço ficam claras — antes de virarem lesão e enquanto ainda roubam o seu tempo.',
+    desc: 'Visão computacional transforma um vídeo comum num laboratório de movimento: lemos cada quadro, sem sensor no corpo. Sinais de sobrecarga no movimento, que se escondem no cansaço, ficam claros, para você corrigir a tempo.',
     cor: '#4B7BF5',
     cta: 'Veja a biomecânica',
     link: '/pose-estimation',
@@ -63,7 +64,7 @@ const diferenciais = [
   {
     tag: 'Metabolômica',
     titulo: 'A verdade dentro das células',
-    desc: 'Uma análise da sua saliva ou urina revela centenas de metabólitos: a resposta real das suas células. Sinais de overtraining, inflamação e deficiências aparecem semanas antes do primeiro sintoma — dá pra agir antes da lesão chegar.',
+    desc: '11 metabólitos na saliva (Fitness 11) ou 100 na urina (BioScan 100), lidos em cinco domínios com nota de 0 a 10: metabólitos de recuperação, inflamação e estresse oxidativo que ajudam a ajustar a carga (Salgueiro et al., Metabolomics, 2025).',
     cor: '#4B7BF5',
     cta: 'Conheça a metabolômica',
     link: '/metabolomica',
@@ -71,7 +72,7 @@ const diferenciais = [
   {
     tag: 'Veltron Engine AI',
     titulo: 'Onde os 3 viram 1',
-    desc: 'Nossa IA converge biomecânica, lactato e metabolismo num diagnóstico só — e tira o seu treino do modo reativo: em vez de corrigir o problema depois, a gente antecipa onde ele vai aparecer.',
+    desc: 'A nossa IA cruza a Biomecânica computacional com a Fisiologia · limiar de lactato num laudo só. Com o painel de metabolômica, entra a terceira leitura, e o laudo converge as três.',
     cor: '#4B7BF5',
     cta: 'Conheça a tecnologia',
     link: '#contato',
@@ -101,12 +102,16 @@ function FaqSection() {
       a: 'O Limiar de Lactato é o ponto exato de intensidade onde o lactato sanguíneo começa a se acumular mais rápido do que o corpo consegue remover. É determinado com coleta capilar real — não estimado por algoritmo. Zonas de frequência cardíaca variam com temperatura, hidratação e fadiga. O lactato não mente.',
     },
     {
+      q: 'Como é a coleta de sangue e como me preparo para o teste de lactato?',
+      a: 'A coleta é uma microamostra de sangue capilar da polpa digital (ponta do dedo) ou do lóbulo auricular (lóbulo da orelha), inócua ao avaliado. Para o protocolo de limiar de lactato, fique 48 h sem treino intenso. Quem não pode parar faz a opção do lactato mínimo, que não depende da reserva de glicogênio.',
+    },
+    {
       q: 'O que é metabolômica e por que ela importa para o meu treino?',
-      a: 'Metabolômica é a análise de metabólitos da sua saliva ou urina — moléculas que revelam o que está acontecendo dentro das células. Ela identifica deficiências nutricionais invisíveis em exames convencionais, marcadores de overtraining antes dos sintomas aparecerem e o status real de recuperação muscular.',
+      a: 'Metabolômica é a análise de 11 metabólitos na saliva (Fitness 11) ou 100 na urina (BioScan 100) — moléculas que mostram o que está acontecendo dentro das células. Os resultados são lidos em cinco domínios, com nota de 0 a 10, e trazem metabólitos de recuperação, inflamação e estresse oxidativo que ajudam a ajustar a carga (Salgueiro et al., Metabolomics, 2025).',
     },
     {
       q: 'A Veltron atende apenas atletas de Maceió?',
-      a: 'As avaliações são presenciais, feitas nos nossos polos em Maceió. Temos pontos em regiões diferentes da cidade e indicamos o mais perto de você — em alguns casos, conseguimos avaliar até no seu local de treino.',
+      a: 'Não. Você agenda pelo formulário ou WhatsApp, e a nossa equipe combina com você o local e o formato do teste.',
     },
   ]
 
@@ -218,11 +223,11 @@ export default function Home() {
 
           <p className="hi mt-4 text-white/65 leading-relaxed"
             style={{ fontSize: 'clamp(0.9rem, 1.5vw, 1.1rem)', maxWidth: 500 }}>
-            A Veltron mede no seu corpo o que o relógio não vê: o ritmo certo pra treinar, onde você perde tempo e por que se machuca — antes da lesão chegar. Ciência no lugar da estimativa.
+            A Veltron mede no seu corpo o que o relógio não vê: o ritmo certo pra treinar, onde você perde tempo e os sinais de sobrecarga no movimento, para você corrigir a tempo. Ciência no lugar da estimativa.
           </p>
 
           <div className="hi flex flex-wrap gap-2 mt-5">
-            {['Biomecânica por IA', 'Limiar de Lactato', 'Metabolômica Preditiva', 'Veltron Engine AI'].map(t => (
+            {['Biomecânica computacional', 'Fisiologia · limiar de lactato', 'Metabolômica', 'Convergência'].map(t => (
               <span key={t}
                 className="font-sans text-[11px] text-white/50 border border-white/12 rounded-full px-3 py-1"
                 style={{ backdropFilter: 'blur(4px)', background: 'rgba(255,255,255,0.04)' }}>
@@ -271,7 +276,7 @@ export default function Home() {
                 </span>
                 <span className="font-sans text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full"
                   style={{ background: 'rgba(75,123,245,0.08)', color: '#7BA7E8', border: '1px solid rgba(75,123,245,0.15)' }}>
-                  Veltron Evolution
+                  Pro 6M
                 </span>
               </div>
 
@@ -316,6 +321,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ─── ATLETAS VELTRON (botão + cards) ─── */}
 
       {/* ─── DIFERENCIAL — seção de alto contraste ─── */}
       <section ref={difRef} id="diferenciais" style={{ background: '#ffffff' }}>
@@ -484,11 +491,11 @@ export default function Home() {
                 <span className="font-bold" style={{ color: '#4B7BF5' }}>onde os 3 se tornam 1.</span>
               </h2>
               <p className="text-white/50 text-base leading-relaxed mb-8">
-                Uma inteligência que converge biomecânica, limiar de lactato e metabolômica ao mesmo tempo. Em vez de dados soltos, entrega decisão: o diagnóstico completo do atleta num laudo só — e tira o treino do modo reativo, antecipando o problema antes dele aparecer.
+                A convergência acontece em dois níveis. Com biomecânica e limiar de lactato, o laudo junta zonas de treino reais e ajustes de posição e técnica. Com o painel de metabolômica, junta também recuperação e carga.
               </p>
               <div className="flex flex-col gap-4">
                 {[
-                  { titulo: 'Converge os 3 pilares', desc: 'Biomecânica + Lactato + Metabolômica analisados em conjunto, não separadamente.' },
+                  { titulo: 'Converge os 3 pilares', desc: 'Biomecânica computacional + Fisiologia · limiar de lactato + Metabolômica lidas em conjunto: com o painel, as três leituras; sem ele, biomecânica e lactato.' },
                   { titulo: 'Interpreta padrões', desc: 'Identifica correlações invisíveis à análise humana isolada de cada dado.' },
                   { titulo: 'Gera o diagnóstico', desc: 'Aponta o ponto de ruptura técnica — onde a eficiência despenca — e o que fazer para mudar isso.' },
                 ].map((item, i) => (
@@ -510,9 +517,9 @@ export default function Home() {
             <div className="rounded-3xl p-6 lg:p-8 flex flex-col gap-4" style={{ background: '#111111', border: '1px solid rgba(255,255,255,0.07)' }}>
               <div className="flex flex-col gap-3">
                 {[
-                  { tag: 'Biomecânica', titulo: 'Pose Estimation', cor: '#4B7BF5' },
-                  { tag: 'Fisiologia', titulo: 'Limiar de Lactato', cor: '#4B7BF5' },
-                  { tag: 'Metabolômica', titulo: 'Assinatura Molecular', cor: '#4B7BF5' },
+                  { tag: 'Biomecânica', titulo: 'Biomecânica computacional', cor: '#4B7BF5' },
+                  { tag: 'Fisiologia', titulo: 'Fisiologia · limiar de lactato', cor: '#4B7BF5' },
+                  { tag: 'Metabolômica', titulo: 'Metabolômica', cor: '#4B7BF5' },
                 ].map((item, i) => (
                   <div key={i}>
                     <div className="flex items-center gap-4 rounded-2xl px-5 py-4"
@@ -540,7 +547,7 @@ export default function Home() {
                 </svg>
                 <div className="flex-1 h-px" style={{ background: 'rgba(75,123,245,0.3)' }} />
               </div>
-              <div className="rounded-2xl px-5 py-5 flex items-center gap-4" style={{ background: '#4B7BF5' }}>
+              <div className="rounded-2xl px-5 py-5 flex flex-wrap sm:flex-nowrap items-center gap-4" style={{ background: '#4B7BF5' }}>
                 <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0"
                   style={{ background: 'rgba(255,255,255,0.2)' }}>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round">
@@ -552,15 +559,18 @@ export default function Home() {
                   <p className="text-xs text-white/70 mb-0.5">Inteligência Artificial</p>
                   <p className="font-bold text-white text-base">Veltron Engine AI</p>
                 </div>
-                <div className="ml-auto">
-                  <p className="text-xs text-white/60 text-right">Diagnóstico</p>
-                  <p className="text-sm font-bold text-white text-right">Integrado</p>
+                <div className="w-full sm:w-auto sm:ml-auto">
+                  <p className="text-xs text-white/60 sm:text-right">Convergência</p>
+                  <p className="text-sm font-bold text-white sm:text-right">com o painel, as três leituras;<br />sem ele, biomecânica e lactato</p>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </section>
+
+      {/* ─── BASE CIENTÍFICA ─── */}
+      <BaseCientifica />
 
       {/* ─── PHILOSOPHY ─── */}
       <Philosophy />

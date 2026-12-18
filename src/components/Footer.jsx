@@ -37,7 +37,7 @@ export default function Footer() {
             </p>
             <p className="text-xs text-white/30 mt-4 leading-relaxed">
               Startup brasileira de ciência do esporte. Combinando IA, visão computacional
-              e metabolômica para diagnóstico e predição de desempenho atlético.
+              e metabolômica para a leitura do desempenho atlético.
             </p>
 
             {/* System status */}
@@ -120,9 +120,9 @@ export default function Footer() {
               Sede
             </p>
             <div className="text-sm text-white/50 leading-relaxed space-y-1">
-              <p className="text-white/70">Veltron Tecnologia em Saúde e Esporte</p>
-              <p>Rua Paulina Maria de Mendonça, 469 — Jatiúca</p>
-              <p>Maceió – AL · CEP 57037-540</p>
+              <p className="text-white/70">Veltron Biotecnologia e Inteligência Artificial Ltda.</p>
+              <p>CNPJ 66.499.991/0001-07</p>
+              <p>Incubada na UFAL (INCUBAL)</p>
             </div>
           </div>
         </div>
@@ -131,14 +131,15 @@ export default function Footer() {
         <div className="border-t border-white/10 pt-6 mb-6">
           <p className="text-[11px] text-white/30 leading-relaxed max-w-3xl">
             Os resultados fornecidos pela Veltron possuem caráter complementar e não substituem
-            diagnóstico, tratamento ou avaliação médica especializada.
+            diagnóstico, tratamento ou avaliação médica especializada. Leitura de desempenho e
+            bem-estar; não é previsão individual de lesão.
           </p>
         </div>
 
         {/* Bottom row */}
         <div className="border-t border-white/10 pt-6">
           <p className="font-mono text-[11px] text-white/30">
-            © 2026 Veltron Tecnologia em Saúde e Esporte. Todos os direitos reservados.
+            © 2026 Veltron Biotecnologia e Inteligência Artificial Ltda. Todos os direitos reservados.
           </p>
         </div>
       </div>

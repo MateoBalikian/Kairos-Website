@@ -20,7 +20,7 @@ const LAUDOS = {
       { label: 'Posição do braço', val: '67°', ideal: '70° a 90°', status: 'ATENÇÃO' },
     ],
     lactato: [{ x: 'Repouso', v: 1.1 }, { x: 'Leve', v: 1.7 }, { x: 'Mod.', v: 2.5 }, { x: 'Pesado', v: 4.4 }],
-    analise: 'Mecânica eficiente e lactato controlado — o LT2 só é cruzado a 4 mM. O ponto de atenção é o braço, que fecha um pouco abaixo do ideal no balanço: ajuste simples que libera mais propulsão. As zonas de treino saem prescritas a partir dos limiares reais.',
+    analise: 'Mecânica eficiente e lactato controlado — o LL2 é individual, lido na curva do próprio atleta. O ponto de atenção é o braço, que fecha um pouco abaixo do ideal no balanço: ajuste simples que libera mais propulsão. As zonas de treino saem prescritas a partir dos limiares reais.',
     link: '/corrida',
   },
   ciclismo: {
@@ -36,7 +36,7 @@ const LAUDOS = {
       { label: 'Inclinação do tronco', val: '48°', ideal: '40° a 45°', status: 'ATENÇÃO' },
     ],
     lactato: [{ x: 'Repouso', v: 0.9 }, { x: 'Z2', v: 2.1 }, { x: 'Z3', v: 3.4 }, { x: 'Z4', v: 5.6 }],
-    analise: 'Posição eficiente e potência sustentada: o LT2 só aparece na Z4. O tronco está um pouco ereto — descer levemente o guidão melhora a aerodinâmica sem perder conforto. As zonas de potência saem prescritas pelos limiares reais.',
+    analise: 'Posição eficiente e potência sustentada até o LL2, que é individual e lido na curva do próprio atleta. O tronco está um pouco ereto — descer levemente o guidão melhora a aerodinâmica sem perder conforto. As zonas de potência saem prescritas pelos limiares reais.',
     link: '/ciclismo',
   },
   natacao: {
@@ -79,10 +79,13 @@ function CurvaLactato({ pontos }) {
       ))}
       <text transform="translate(16,120) rotate(-90)" textAnchor="middle" fontFamily="DM Mono, monospace" fontSize="9" fill="rgba(255,255,255,0.3)">Lactato (mM)</text>
 
-      <line x1="50" y1={y(2)} x2="380" y2={y(2)} stroke="#2ECC71" strokeWidth="1" strokeDasharray="4 3" opacity="0.5" />
-      <text x="376" y={y(2) - 5} textAnchor="end" fontFamily="DM Mono, monospace" fontSize="9" fontWeight="700" fill="#2ECC71">LT1</text>
-      <line x1="50" y1={y(4)} x2="380" y2={y(4)} stroke="#EF4444" strokeWidth="1" strokeDasharray="4 3" opacity="0.5" />
-      <text x="376" y={y(4) - 5} textAnchor="end" fontFamily="DM Mono, monospace" fontSize="9" fontWeight="700" fill="#EF4444">LT2</text>
+      {/* LL1 e LL2 são individuais: marcados na curva do atleta, nunca em valores fixos de 2 e 4 mM */}
+      {[{ i: 1.2, rot: 'LL1', cor: '#2ECC71' }, { i: 2.4, rot: 'LL2', cor: '#EF4444' }].map((m) => (
+        <g key={m.rot}>
+          <line x1={px(m.i)} y1="30" x2={px(m.i)} y2="200" stroke={m.cor} strokeWidth="1" strokeDasharray="4 3" opacity="0.6" />
+          <text x={px(m.i)} y="24" textAnchor="middle" fontFamily="DM Mono, monospace" fontSize="9" fontWeight="700" fill={m.cor}>{m.rot}</text>
+        </g>
+      ))}
 
       <path d={linha} fill="none" stroke="#4B7BF5" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
       {pts.map((p, i) => (

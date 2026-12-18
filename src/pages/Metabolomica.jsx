@@ -3,6 +3,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import TresCamadas from '../components/TresCamadas'
 import { supabase } from '../lib/supabase'
 import { buildLeadMessage } from '../lib/leadLabels'
 import { ArrowRight } from 'lucide-react'
@@ -56,10 +57,10 @@ export default function Metabolomica() {
                 <span style={{ color: '#4B7BF5' }}>o que nenhum outro vê.</span>
               </h1>
               <p className="met-hi text-white/60 leading-relaxed mb-4" style={{ fontSize: '1.05rem', maxWidth: 520 }}>
-                Hemograma, glicemia, colesterol — esses exames mostram a superfície. A metabolômica mergulha nas suas células e analisa centenas de metabólitos que revelam o que realmente está acontecendo dentro do seu corpo.
+                Hemograma, glicemia, colesterol — esses exames mostram a superfície. A metabolômica mergulha nas suas células: 11 metabólitos na saliva (Fitness 11) ou 100 na urina (BioScan 100), lidos em cinco domínios com nota de 0 a 10.
               </p>
               <p className="met-hi text-white/60 leading-relaxed mb-8" style={{ fontSize: '1.05rem', maxWidth: 520 }}>
-                Deficiências invisíveis. Sinais de overtraining antes dos sintomas. O estado real da sua recuperação. Tudo em uma coleta simples de saliva ou urina.
+                Metabólitos de recuperação, inflamação e estresse oxidativo que ajudam a ajustar a carga (Salgueiro et al., Metabolomics, 2025). Tudo em uma coleta simples de saliva ou urina.
               </p>
               <a href="#agendar" onClick={(e) => { e.preventDefault(); const t = document.getElementById('agendar'); if (t && window.lenis) { window.lenis.scrollTo(t, { duration: 1.4 }) } else if (t) { t.scrollIntoView({ behavior: 'smooth' }) } }}
                 className="met-hi inline-flex items-center gap-3 hover:opacity-90 transition-opacity"
@@ -92,7 +93,7 @@ export default function Metabolomica() {
                 Metabólitos são as moléculas que seu corpo produz, consome e descarta a cada segundo — aminoácidos, ácidos graxos, vitaminas, hormônios, subprodutos do metabolismo energético. São o retrato mais fiel do que está acontecendo nas suas células naquele momento.
               </p>
               <p className="text-[#4A4A47] leading-relaxed mb-4" style={{ fontSize: '1.05rem' }}>
-                A metabolômica analisa centenas desses metabólitos em uma amostra de saliva ou urina. É como fazer um raio-X bioquímico do seu corpo — só que em vez de ossos, você vê o funcionamento celular.
+                A metabolômica analisa 11 desses metabólitos na saliva (Fitness 11) ou 100 na urina (BioScan 100). É como fazer um raio-X bioquímico do seu corpo — só que em vez de ossos, você vê o funcionamento celular.
               </p>
               <p className="text-[#4A4A47] leading-relaxed" style={{ fontSize: '1.05rem' }}>
                 Enquanto um exame convencional diz se algo já está fora da faixa, a metabolômica identifica tendências e desequilíbrios antes de virarem problema — especialmente em atletas, cujo metabolismo opera em regimes que exames tradicionais não foram feitos para avaliar.
@@ -138,9 +139,9 @@ export default function Metabolomica() {
               </div>
               <div className="flex flex-col gap-3">
                 {[
-                  'Centenas de metabólitos analisados simultaneamente',
+                  '11 metabólitos na saliva (Fitness 11) ou 100 na urina (BioScan 100)',
                   'Identifica tendências antes de virar problema',
-                  'Detecta overtraining antes dos sintomas aparecerem',
+                  'Metabólitos de recuperação, inflamação e estresse oxidativo que ajudam a ajustar a carga',
                   'Perfil individualizado para o SEU metabolismo',
                   'Otimizado para demandas de atletas de endurance',
                 ].map((item, i) => (
@@ -193,7 +194,7 @@ export default function Metabolomica() {
           </div>
 
           <p className="text-white/40 text-sm leading-relaxed mt-8" style={{ maxWidth: 820 }}>
-            A coleta é não invasiva e a análise é feita por espectrometria de massas no nosso laboratório parceiro, a Genika Multiômicas. A leitura esportiva do resultado é da Veltron.
+            A coleta é não invasiva e a análise é feita por espectrometria de massas (LC-MS/MS) no nosso laboratório parceiro, a GENIKA Multiômicas. A leitura esportiva do resultado é da Veltron.
           </p>
         </div>
       </section>
@@ -277,10 +278,9 @@ export default function Metabolomica() {
           <p className="text-white/60 leading-relaxed mx-auto mb-10" style={{ fontSize: '1.05rem', maxWidth: 720 }}>
             O laboratório entrega o resultado analítico. A Veltron entrega a leitura esportiva e a página que nenhum laboratório escreve: a do painel cruzado com a sua curva de lactato e com o seu gesto filmado quadro a quadro.
           </p>
-          <div style={{ border: '1px solid rgba(255,255,255,0.07)', borderRadius: '24px', overflow: 'hidden' }}>
-            <img src="/metabolomica/tres-camadas.png" alt="Curva de lactato, metabolômica e gesto filmado convergindo num laudo só"
-              style={{ width: '100%', height: 'auto', display: 'block' }} />
-          </div>
+        </div>
+        <div className="max-w-[1200px] mx-auto">
+          <TresCamadas />
         </div>
       </section>
 
@@ -354,7 +354,7 @@ export default function Metabolomica() {
               },
               {
                 q: 'Qual a diferença pra um exame de sangue normal?',
-                a: 'Um hemograma analisa poucos marcadores genéricos. A metabolômica analisa centenas de metabólitos específicos do seu metabolismo celular — recuperação, inflamação, estresse oxidativo, eficiência energética. São camadas completamente diferentes de informação.',
+                a: 'Um hemograma analisa poucos marcadores genéricos. A metabolômica analisa 11 (saliva) ou 100 (urina) metabólitos específicos do seu metabolismo celular — recuperação, inflamação, estresse oxidativo, eficiência energética. São camadas completamente diferentes de informação.',
               },
             ].map((item, i) => (
               <div key={i} className="rounded-2xl overflow-hidden"

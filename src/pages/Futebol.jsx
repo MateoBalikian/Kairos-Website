@@ -64,7 +64,7 @@ function GraficoMetabolomica() {
     <svg width="100%" viewBox="0 0 400 220" style={{ display: 'block' }}>
       <rect x="0" y="0" width="400" height="220" fill="#0d0d0d" rx="12" />
       <text x="200" y="18" textAnchor="middle" fontFamily="DM Sans, sans-serif" fontSize="11" fontWeight="700" fill="white">Analise de Componentes Principais (PCA)</text>
-      <text x="200" y="30" textAnchor="middle" fontFamily="DM Mono, monospace" fontSize="8" fill="rgba(255,255,255,0.3)" letterSpacing="1">Separação metabólica por RMN · Veltron</text>
+      <text x="200" y="30" textAnchor="middle" fontFamily="DM Mono, monospace" fontSize="8" fill="rgba(255,255,255,0.3)" letterSpacing="1">Separação metabólica por LC-MS/MS · Veltron</text>
       <line x1="30" y1="175" x2="380" y2="175" stroke="rgba(255,255,255,0.15)" strokeWidth="1" />
       <line x1="30" y1="40" x2="30" y2="175" stroke="rgba(255,255,255,0.15)" strokeWidth="1" />
       <text x="205" y="192" textAnchor="middle" fontFamily="DM Mono, monospace" fontSize="8" fill="rgba(255,255,255,0.3)">PC1 (14.4%)</text>
@@ -96,12 +96,12 @@ const avaliacoes = [
       'Como prescrever treino de alta intensidade sem acumular fadiga cronica',
       'Quem esta sendo sobrecarregado e quem esta sendo subutilizado',
     ],
-    comoFazemos: 'Protocolo incremental com coletas de sangue capilar a cada estagio. Analise da cinetica do lactato com identificacao de LT1, LT2/MLSS. Conduzido na Veltron.',
+    comoFazemos: 'Protocolo incremental com coletas de sangue capilar a cada estagio. Analise da cinetica do lactato com identificacao de LL1, LL2/MLSS. Conduzido na Veltron.',
     grafico: 'lactato',
     cor: '#7BA7E8',
   },
   {
-    tag: 'Metabolitos · RMN',
+    tag: 'Metabolitos · LC-MS/MS',
     titulo: 'Metabolômica',
     subtitulo: 'O que acontece dentro do atleta que o exame comum nao mostra',
     problema: 'Seu atleta dormiu 8h, treinou bem, parece recuperado. Mas rendeu 60% no jogo seguinte. A metabolômica revela o que o olho - e o GPS - nao conseguem ver.',
