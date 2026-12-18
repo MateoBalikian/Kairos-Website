@@ -10,6 +10,7 @@ import Footer from '../components/Footer'
 import LaudoExemplo from '../components/LaudoExemplo'
 import EntendaCiencia from '../components/EntendaCiencia'
 import BaseCientifica from '../components/BaseCientifica'
+import AtletasVeltron from '../components/AtletasVeltron'
 import { mediaUrl } from '../lib/supabase'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -323,6 +324,7 @@ export default function Home() {
       </section>
 
       {/* ─── ATLETAS VELTRON (botão + cards) ─── */}
+      <AtletasVeltron />
 
       {/* ─── DIFERENCIAL — seção de alto contraste ─── */}
       <section ref={difRef} id="diferenciais" style={{ background: '#ffffff' }}>
